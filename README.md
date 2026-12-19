@@ -67,6 +67,8 @@ flowchart LR
 | **Qwen Cloud** | A drop-in model provider for both AI roles: `PLAN_PROVIDER=qwen` has `qwen4-max` plan the tests on the host, and `AGENT_PROVIDER=qwen` has `qwen3.7-plus` drive the browser from inside each sandbox (through `dashscope-intl.aliyuncs.com`, which Daytona's egress allowlist allows). If the Qwen key is missing or out of credit, the call falls back to Gemini and the board shows which model actually answered. `npm run check:qwen` verifies the key with one text call and one screenshot call. |
 | **Alook** | Bug, debugging and fix in one place. Each finished run posts its verdicts, expected vs saw, video links and board link to the team's Alook room through a bot webhook (`ALOOK_WEBHOOK_URL`). The coding agent in that room runs in the app's repo, so the team can ask it right there why the bug happens, where in the diff it comes from and how to fix it, then ask follow-ups or have it push the fix. It can also start a fresh check from chat with `npm run check -- --head <branch>` to confirm the fix. |
 
+![Clickcrew posting finished runs to an Alook room, and the room's agent explaining the free-shipping bug and how to fix it](assets/screens/alook.png)
+
 ## Run locally
 
 Requires **Node.js 22+**, git, a `GEMINI_API_KEY`, and Docker or a Daytona key.
