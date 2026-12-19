@@ -12,12 +12,12 @@ STATIC_T = float(sys.argv[2]) if len(sys.argv) > 2 else None
 CYCLE_S = 10
 DUR = f"{CYCLE_S}s"
 
-INK = "#1b2436"
-YEL, YEL_D, YEL_L = "#ffcf3f", "#f0a91c", "#ffe58a"
-SERVO, SERVO_D = "#2b3446", "#11161f"
-BASE, BASE_D = "#5a6b82", "#3c4a5e"
-TEAL, TEAL_D, TEAL_L = "#22d3bb", "#139e8c", "#8cf3e4"
-RED, RED_D = "#ef4b4b", "#b8262b"
+INK = "#0d1b2a"   # site --ink
+YEL, YEL_D, YEL_L = "#6f9bf5", "#1f5bd8", "#dbeaff"   # body: site --blue family
+SERVO, SERVO_D = "#132437", "#09131f"   # screen: site --sandbox
+BASE, BASE_D = "#465e71", "#2c4052"   # site --quiet
+TEAL, TEAL_D, TEAL_L = "#2ec4b6", "#087466", "#75fff1"   # site --teal / --pass
+RED, RED_D = "#bc123a", "#8a0c2a"   # site --bug
 FONT = "ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif"
 MONO = "ui-monospace, 'SF Mono', Menlo, monospace"
 
@@ -203,7 +203,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
   <defs>
     <linearGradient id="yel" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{YEL_L}"/><stop offset=".4" stop-color="{YEL}"/><stop offset="1" stop-color="{YEL_D}"/></linearGradient>
     <linearGradient id="teal" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{TEAL_L}"/><stop offset=".35" stop-color="{TEAL}"/><stop offset="1" stop-color="{TEAL_D}"/></linearGradient>
-    <linearGradient id="slate" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7b8ca3"/><stop offset="1" stop-color="{BASE_D}"/></linearGradient>
+    <linearGradient id="slate" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7e93a6"/><stop offset="1" stop-color="{BASE_D}"/></linearGradient>
     <radialGradient id="eye" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecf5"/></radialGradient>
     <clipPath id="typed">{typed()}</clipPath>
     <filter id="halo" x="-10%" y="-10%" width="120%" height="120%">
@@ -222,7 +222,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
     <ellipse cx="528" cy="{GROUND - 2}" rx="96" ry="4" fill="{INK}" opacity=".12"/>
     <g>
       <rect x="440" y="26" width="176" height="150" rx="12" fill="#ffffff" stroke="{INK}" stroke-width="2.5"/>
-      <path d="M441.3 46 V38 Q441.3 27.3 452 27.3 H604 Q614.7 27.3 614.7 38 V46 Z" fill="#e9eef5"/>
+      <path d="M441.3 46 V38 Q441.3 27.3 452 27.3 H604 Q614.7 27.3 614.7 38 V46 Z" fill="#eef5f7"/>
       <path d="M441 46 H615" stroke="{INK}" stroke-width="2"/>
       <circle cx="453" cy="36.5" r="3" fill="{RED}"/><circle cx="463" cy="36.5" r="3" fill="{YEL}"/><circle cx="473" cy="36.5" r="3" fill="{TEAL}"/>
       <path d="M592 32 h3 l3 9 h9 l2 -6 h-12" fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -234,19 +234,19 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
       <rect x="452" y="56" width="46" height="46" rx="9" fill="url(#teal)" stroke="{INK}" stroke-width="2"/>
       {KETTLE}
       <rect x="508" y="59" width="80" height="7" rx="3.5" fill="{INK}" opacity=".85"/>
-      <rect x="508" y="72" width="54" height="5" rx="2.5" fill="#b8c2d1"/>
+      <rect x="508" y="72" width="54" height="5" rx="2.5" fill="#bed2dc"/>
       <rect x="508" y="85" width="28" height="7" rx="3.5" fill="{BASE}"/>
       <rect x="562" y="82" width="44" height="19" rx="9.5" fill="url(#yel)" stroke="{INK}" stroke-width="2"/>
       <text x="584" y="95.5" text-anchor="middle" font-family="{FONT}" font-weight="800" font-size="10.5" fill="{INK}">Add</text>
 
-      <path d="M452 109 H604" stroke="#d5dce6" stroke-width="2" stroke-dasharray="4 4"/>
+      <path d="M452 109 H604" stroke="#bed2dc" stroke-width="2" stroke-dasharray="4 4"/>
       <rect x="452" y="116" width="78" height="22" rx="6" fill="#ffffff" stroke="{INK}" stroke-width="2"/>
       <text x="459" y="131.5" font-family="{MONO}" font-weight="700" font-size="11.5" fill="{INK}" clip-path="url(#typed)">SAVE10</text>
       <rect x="536" y="116" width="50" height="22" rx="11" fill="{SERVO}" stroke="{INK}" stroke-width="2"/>
       <text x="561" y="131" text-anchor="middle" font-family="{FONT}" font-weight="800" font-size="10.5" fill="#ffffff">Apply</text>
 
       <text x="452" y="163" font-family="{FONT}" font-weight="700" font-size="11" fill="{BASE}">Discount</text>
-      <g{dash_tr}>{dash_anim}<rect x="580" y="155" width="22" height="5" rx="2.5" fill="#b8c2d1"/></g>
+      <g{dash_tr}>{dash_anim}<rect x="580" y="155" width="22" height="5" rx="2.5" fill="#bed2dc"/></g>
       <g{disc_tr}>{disc_anim}<text x="603" y="163" text-anchor="end" font-family="{MONO}" font-weight="800" font-size="12" fill="{RED_D}">-$10.00</text></g>
       <g{ring_tr}>{ring_anim}<rect x="544" y="148" width="66" height="22" rx="11" fill="none" stroke="{RED}" stroke-width="2.5" stroke-dasharray="5 4"/></g>
     </g>
@@ -287,7 +287,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
         </g>
         <g{blink_tr}>{blink}
           <circle r="18.5" fill="{SERVO}"/>
-          <path d="M-15 0 q15 6 30 0" stroke="#8796ad" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M-15 0 q15 6 30 0" stroke="#465e71" stroke-width="2" fill="none" stroke-linecap="round"/>
         </g>
       </g>
     </g>
