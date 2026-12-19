@@ -101,6 +101,8 @@ npm run start:daytona
 
 Open **http://localhost:4400**, go to **Sessions** and press **Run checks on this PR**. It compares `main...feat/save10-discount` by default.
 
+**What's running?** `npm run status` (or `GET /api/status`) prints live runs with each tester's progress, then recent runs with every bug's report, screenshot and video link. The Alook room agent uses it to answer "is anything running?" or "what broke on the last run?". Use `?format=json` for JSON.
+
 **Headless**, for CI or a chat agent: `npm run check -- --head feat/x [--base main] [--runner docker|daytona|local] [--json]` prints one line per test and exits 1 if a bug was found.
 
 | Variable | What it does |
@@ -108,7 +110,8 @@ Open **http://localhost:4400**, go to **Sessions** and press **Run checks on thi
 | `RUNNER` | `daytona`, `docker` or `local` |
 | `NOSANA_API_KEY` | Turns on the second opinion for each bug |
 | `PR_COMMENT=1` | Posts the verdicts as a comment on the PR (uses `gh`) |
-| `ALOOK_WEBHOOK_URL` | Posts each finished run to an Alook room |
+| `ALOOK_WEBHOOK_URL` | Posts each run to an Alook room: a start line with the live board, then the verdict with per-bug screenshots, videos and report links |
+| `PUBLIC_URL` | Public address of the server, so links and screenshots in Alook and PR comments open for everyone |
 | `LLM_PROVIDER` · `PLAN_PROVIDER` · `AGENT_PROVIDER` | `gemini` (default) or `qwen` (needs `QWEN_API_KEY`), for all roles or one. See [`.env.example`](.env.example) |
 | `REPO_DIR` | The app repo to test (default `../kettle-shop`) |
 

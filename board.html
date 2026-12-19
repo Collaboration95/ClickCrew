@@ -233,6 +233,7 @@ document.querySelectorAll('i[data-icon]').forEach((i) => (i.outerHTML = icon(i.d
 
 const qs = new URLSearchParams(location.search);
 let runId = qs.get('id') || qs.get('run');
+let deepTester = qs.get('tester'); // deep link from Alook / PR comment: open this tester's report
 const boardUrl = (id) => '/demo/run?id=' + encodeURIComponent(id);
 let timer;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -503,6 +504,7 @@ async function poll() {
   if (!s.testers.length && !side.querySelector('.empty')) side.innerHTML = finished ? '<div class="empty">No testers ran in this session.</div>' : '<div class="empty"><i class="live-dot"></i>Planning tests from the diff…</div>';
   if (s.testers.length && side.querySelector('.empty')) side.innerHTML = '';
   lastState = s;
+  if (deepTester && s.testers.some((t) => t.id === deepTester)) { openFocus(deepTester); deepTester = null; }
   s.testers.forEach((t) => tile(t, `/runs/${s.id}`));
   $('#grid').classList.toggle('split', !!$('#main-col').children.length);
   renderFocus();

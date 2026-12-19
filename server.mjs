@@ -9,6 +9,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { newRun, executeRun, loadRun, RUNS, REPO } from './run.mjs';
 import { provider } from './llm.mjs';
+import { links } from './alook.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const PORT = Number(process.env.PORT || 4400);
@@ -80,6 +81,43 @@ function runSummary(r, inMemory) {
   };
 }
 
+// Plain-text answer to "what is Clickcrew doing?" for people and chat agents (e.g. the Alook room agent):
+// live runs with each tester's progress, then recent finished runs with their bugs and links.
+function allRuns() {
+  const onDisk = fs.readdirSync(RUNS).filter((d) => !runs.has(d) && fs.existsSync(path.join(RUNS, d, 'run.json'))).map((d) => { try { return loadRun(d); } catch { return null; } }).filter(Boolean);
+  return [...onDisk, ...runs.values()].sort((a, b) => (a.id < b.id ? 1 : -1));
+}
+function statusReport(limit = 5) {
+  const all = allRuns().map((r) => ({ r, sum: runSummary(r, runs.has(r.id)) }));
+  const live = all.filter((x) => x.sum.live);
+  const done = all.filter((x) => x.sum.status === 'done' || x.sum.status === 'error').slice(0, limit);
+  const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`; };
+  const out = [];
+  out.push(live.length ? `LIVE (${live.length})` : 'LIVE: nothing running right now.');
+  for (const { r } of live) {
+    const st = runState(r);
+    out.push(`- ${r.base} <- ${r.head} · ${r.status} · started ${ago(r.startedAt)} on ${r.runner} · ${links(r.id).board}`);
+    for (const t of st.testers) {
+      const steps = t.events.filter((e) => e.type === 'step');
+      const last = steps[steps.length - 1];
+      out.push(`    ${t.result ? (t.result.verdict === 'fail' ? 'BUG ' : t.result.verdict === 'pass' ? 'PASS' : 'ERR ') : '... '} ${t.title}${t.result ? '' : ` (step ${steps.length}${last ? `: ${String(last.thought || '').slice(0, 90)}` : ''})`}`);
+    }
+  }
+  out.push('', `RECENT (${done.length})`);
+  for (const { r, sum } of done) {
+    out.push(`- ${r.base} <- ${r.head} · ${sum.status === 'error' ? 'failed: ' + (sum.errorMessage || '') : `${sum.pass} passed, ${sum.fail} bug${sum.fail === 1 ? '' : 's'}`} · ${ago(r.finishedAt || r.startedAt)} · ${links(r.id).board}`);
+    for (const c of r.plan?.charters || []) {
+      const f = path.join(RUNS, r.id, c.id, 'result.json');
+      const res = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+      if (res?.verdict !== 'fail') continue;
+      const l = links(r.id, c.id);
+      out.push(`    BUG ${c.title}: expected ${String(res.expected || '').slice(0, 120)}; saw ${String(res.actual || '').slice(0, 120)}`);
+      out.push(`        report ${l.board}  screenshot ${l.file('live.png')}  video ${l.file('video.webm')}`);
+    }
+  }
+  return { text: out.join('\n') + '\n', live: live.map((x) => x.sum), recent: done.map((x) => ({ ...x.sum, url: links(x.r.id).board })) };
+}
+
 const MIME = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.webm': 'video/webm', '.json': 'application/json', '.css': 'text/css', '.js': 'text/javascript' };
 
 http.createServer(async (req, res) => {
@@ -91,6 +129,11 @@ http.createServer(async (req, res) => {
       for await (const ch of req) body += ch;
       const run = await startRun(body ? JSON.parse(body) : {});
       return json(200, { id: run.id });
+    }
+    if (url.pathname === '/api/status') {
+      const rep = statusReport(Number(url.searchParams.get('limit')) || 5);
+      if (url.searchParams.get('format') === 'json') return json(200, { live: rep.live, recent: rep.recent });
+      res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }); return res.end(rep.text);
     }
     if (url.pathname === '/api/prs') return json(200, await listPrs());
     if (url.pathname === '/api/run' && req.method === 'GET') {

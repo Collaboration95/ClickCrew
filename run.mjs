@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { plan } from './plan.mjs';
-import { notifyAlook } from './alook.mjs';
+import { notifyAlook, notifyAlookStarted } from './alook.mjs';
 import { commentOnPr } from './github.mjs';
 import { secondOpinion } from './nosana.mjs';
 import { execFileSync } from 'node:child_process';
@@ -78,6 +78,7 @@ export async function executeRun(run) {
   const dir = path.join(RUNS, run.id);
   try {
     saveRun(run);
+    notifyAlookStarted(run).catch(() => {});
     const p = await cachedPlan(run.base, run.head);
     run.plan = p;
     run.status = 'testing';
@@ -119,6 +120,7 @@ export function summarize(run) {
     ? `PR ${run.head}: check failed (${run.error})`
     : `PR ${run.head}: ${pass} pass, ${fail} bug${fail === 1 ? '' : 's'} found${error ? `, ${error} error` : ''}`;
   return {
+    runId: run.id,
     event: 'clickcrew.run.finished',
     title,
     summary: [run.plan?.summary, ...results.filter((r) => r.verdict === 'fail').map((r) => `Bug in "${r.test}": expected ${r.expected}; saw ${r.saw}${r.verify ? `. Second opinion (${r.verify.model} on Nosana): ${r.verify.agree ? 'confirmed' : 'disputed'}, ${r.verify.reason}` : ''}`)].filter(Boolean).join('\n'),
