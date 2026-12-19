@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clickcrew · Sessions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;650;700;750&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF5F7;--surface:#FFFFFF;--surface-alt:#E2EEF2;--primary:#1F5BD8;--primary-hover:#143D99;--accent:#2EC4B6;--ink:#0D1B2A;--quiet:#4A6278;--line:#C3D6E0;--viewport-bg:#09131F;--pass:#0E8A6E;--pass-bg:#E3F6F0;--fail:#E02E24;--fail-bg:#FDECEB;--mono:'JetBrains Mono',monospace;--display:'Inter Tight',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Space Grotesk',system-ui,sans-serif}
+button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0;transition:.18s}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:middle}
+.row{display:flex;align-items:center;gap:9px}
+.wrap{width:min(1100px,92vw);margin:auto}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--display);line-height:1.15;letter-spacing:-.035em}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+nav{min-height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:750 23px var(--display);letter-spacing:-.9px}
+.brand svg{width:32px;height:32px}
+.crumb{color:var(--quiet);font-weight:500}
+.intro{margin:48px 0 28px;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+h1{font-size:clamp(32px,3.4vw,46px)}
+.pr{margin-top:10px;font:13px var(--mono);color:var(--quiet)}
+.pr b{color:var(--ink);font-weight:500}
+.go{display:flex;align-items:center;gap:9px;background:var(--primary);color:#fff;padding:14px 22px;border-radius:12px;font-weight:600;font-size:16px;box-shadow:0 4px 14px #1f5bd833;white-space:nowrap}
+.go:hover{background:var(--primary-hover)}
+.go:disabled{opacity:.6;cursor:default}
+.live{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid #1f5bd859;border-radius:16px;padding:18px 22px;margin-bottom:28px;box-shadow:0 0 0 4px #1f5bd812}
+.live:hover{border-color:var(--primary)}
+.live b{font:650 18px var(--display);letter-spacing:-.02em}
+.live .sub{color:var(--quiet);font:12.5px var(--mono)}
+.live .watch{margin-left:auto;color:var(--primary);font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pulse{width:12px;height:12px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 0 #2ec4b680;animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #2ec4b600}100%{box-shadow:0 0 0 0 #2ec4b600}}
+h2{font-size:15px;font-family:'Space Grotesk';letter-spacing:0;font-weight:600;color:var(--quiet);margin-bottom:10px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:64px}
+.s{display:grid;grid-template-columns:150px minmax(0,1fr) auto 70px 90px 20px;align-items:center;gap:20px;padding:16px 22px;border-top:1px solid var(--line)}
+.s:first-child{border-top:0}
+.s:hover{background:#f6fafb}
+.when{font-weight:600}
+.when small{display:block;font:12px var(--mono);color:var(--quiet);font-weight:400}
+.branch{font:13px var(--mono);color:var(--quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.branch b{color:var(--ink);font-weight:500}
+.counts{display:flex;gap:6px}
+.c{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:30px;white-space:nowrap}
+.c.pass{background:var(--pass-bg);color:var(--pass)}.c.fail{background:var(--fail-bg);color:var(--fail)}.c.err,.c.stop{background:var(--surface-alt);color:var(--quiet)}
+.dur{font:13px var(--mono);color:var(--quiet);text-align:right}
+.runner{font:12px var(--mono);color:var(--quiet)}
+.chev{color:var(--quiet)}
+.empty{padding:48px 22px;text-align:center;color:var(--quiet)}
+@media(max-width:760px){.intro{margin:28px 0 20px}.go{width:100%;justify-content:center}.s{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 16px}.branch{grid-column:1}.counts{grid-row:1/3;grid-column:2;flex-direction:column;align-items:flex-end}.dur,.runner,.chev{display:none}.live{flex-wrap:wrap}.live .watch{margin-left:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><nav class="wrap row">
+  <a class="brand" href="/home" aria-label="Clickcrew home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#1F5BD8"/><path d="M11 11L27 18L20 20L17 27Z" fill="white"/><path d="M8 17H5M9 9L6 6M17 8V5" stroke="#2EC4B6" stroke-width="2.5" stroke-linecap="round"/></svg>Clickcrew</a>
+  <span class="crumb">/ Sessions</span>
+</nav></header>
+<main class="wrap">
+  <div class="row intro">
+    <div><h1>Sessions</h1><p class="pr"><b>kettle-shop</b> · main ← feat/save10-discount</p></div>
+    <button class="go" id="go"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg>Run checks on this PR</button>
+  </div>
+  <div id="live"></div>
+  <h2>Past sessions</h2>
+  <div class="list" id="list"><div class="empty">Loading…</div></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mmss = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const RUNNER = { daytona: 'Daytona', docker: 'Docker', local: 'Local' };
+const board = (id) => '/demo/run?id=' + encodeURIComponent(id);
+// run ids are ISO timestamps with : and . swapped for -
+const started = (r) => r.startedAt || Date.parse(r.id.replace(/T(\d\d)-(\d\d)-(\d\d)-(\d+)Z/, 'T$1:$2:$3.$4Z')) || 0;
+function when(t) {
+  const d = new Date(t), now = new Date();
+  const day = d.toDateString() === now.toDateString() ? 'Today' : d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  return { day, time: d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
+}
+const chev = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
+$('#go').onclick = async () => {
+  $('#go').disabled = true;
+  $('#go').lastChild.textContent = 'Starting…';
+  try {
+    const r = await fetch('/api/run', { method: 'POST', body: '{}' }).then((r) => r.json());
+    location.href = board(r.id);
+  } catch { $('#go').disabled = false; $('#go').lastChild.textContent = 'Run checks on this PR'; }
+};
+
+let timer;
+async function load() {
+  clearTimeout(timer);
+  const runs = await fetch('/api/runs').then((r) => r.json()).catch(() => null);
+  if (!runs) { timer = setTimeout(load, 3000); return; }
+  const live = runs.filter((r) => r.live);
+  const past = runs.filter((r) => !r.live);
+  $('#live').innerHTML = live.map((r) => `
+    <a class="live" href="${board(r.id)}"><span class="pulse"></span>
+      <div><b>${r.status === 'planning' ? 'Planning tests' : 'Testing now'}</b><div class="sub">${esc(r.head)} · ${RUNNER[r.runner] || esc(r.runner)} · ${mmss(Date.now() - started(r))} · ${r.pass + r.fail + r.error} of ${r.total || 4} done</div></div>
+      <span class="watch">Watch live ${chev}</span></a>`).join('');
+  $('#list').innerHTML = past.map((r) => {
+    const w = when(started(r));
+    const counts = r.status === 'stopped' ? '<span class="c stop">Interrupted</span>'
+      : r.status === 'error' && !r.total ? '<span class="c err">Failed</span>'
+      : [r.pass ? `<span class="c pass">✓ ${r.pass} passed</span>` : '', r.fail ? `<span class="c fail">${r.fail} bug${r.fail === 1 ? '' : 's'}</span>` : '', r.error ? `<span class="c err">${r.error} error</span>` : ''].join('');
+    return `<a class="s" href="${board(r.id)}">
+      <div class="when">${w.time}<small>${w.day}</small></div>
+      <div class="branch"><b>${esc(r.head)}</b> → ${esc(r.base)}</div>
+      <div class="counts">${counts}</div>
+      <div class="dur">${r.durationMs ? mmss(r.durationMs) : '—'}</div>
+      <div class="runner">${RUNNER[r.runner] || esc(r.runner || '')}</div>
+      <span class="chev">${chev}</span></a>`;
+  }).join('') || '<div class="empty">No sessions yet. Run checks on this PR to start one.</div>';
+  timer = setTimeout(load, live.length ? 2000 : 6000);
+}
+load();
+</script></body></html>

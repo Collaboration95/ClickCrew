@@ -1,0 +1,50 @@
+:root {
+  --mist: #eef5f7;
+  --paper: #ffffff;
+  --blue: #1f5bd8;
+  --teal: #2ec4b6;
+  --ink: #0d1b2a;
+  --sandbox: #09131f;
+  --quiet: #465e71;
+  --rule: #bed2dc;
+  --grid: #24619c12;
+  --pass: #087466;
+  --pass-bg: #dcf8f1;
+  --bug: #bc123a;
+  --bug-bg: #ffe8ed;
+  --display: "Inter Tight", Arial, sans-serif;
+  --body: "Space Grotesk", Arial, sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  --hero: clamp(72px, 9.3vw, 148px);
+  --heading: clamp(40px, 4.4vw, 68px);
+  --lead: clamp(22px, 2vw, 32px);
+  --text: 16px;
+  --small: 14px;
+  --code: 12px;
+  --xs: 4px;
+  --sm: 8px;
+  --md: 16px;
+  --lg: 24px;
+  --xl: 40px;
+  --section: clamp(60px, 7vw, 110px);
+  --gutter: 6vw;
+  --width: 1340px;
+  --badge: 4px;
+  --radius: 7px;
+  --panel: 14px;
+  --shadow: 0 12px 35px #0d1b2a10;
+  --lift: 0 4px 10px #1f5bd82b;
+  --ease: 220ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+#demo {
+  --sky: #dbeaff;
+  --pill: 999px;
+  --tile: 14px;
+  --control: 8px;
+  --border: 1px solid var(--rule);
+  --press: inset 0 -3px 0 #00163933;
+  --bug-deep: #94082a;
+  --snap: cubic-bezier(.25,1.45,.4,1);
+  --reveal: 380ms;
+}

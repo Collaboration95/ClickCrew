@@ -1,0 +1,10 @@
+node_modules/
+runs/
+.env
+.env.*
+*.log
+.DS_Store
+# planning notes stay out of the repo
+*.md
+!README.md
+hack/

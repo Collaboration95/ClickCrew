@@ -1,0 +1,23 @@
+{
+  "name": "clickcrew",
+  "version": "1.0.0",
+  "description": "AI testers click through your PR, each on its own Daytona computer, and send back videos",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "setup:daytona": "node --env-file-if-exists=.env setup-daytona.mjs",
+    "check:daytona": "node --env-file-if-exists=.env check-daytona.mjs",
+    "start:docker": "RUNNER=docker node server.mjs",
+    "start:daytona": "RUNNER=daytona node --env-file-if-exists=.env server.mjs",
+    "build:docker": "node -e \"import('./sandbox/image.mjs').then(m=>process.stdout.write(m.dockerfile()))\" | docker build -t clickcrew-playwright -",
+    "check": "node --env-file-if-exists=.env cli.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@daytona/sdk": "^2.17.0",
+    "playwright": "^1.66.1"
+  }
+}

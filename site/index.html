@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clickcrew — AI testers for pull requests</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site/tokens.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      body {
+        font: var(--text) / 1.5 var(--body);
+        color: var(--ink);
+        background: white;
+      }
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      a:hover,
+      button:hover {
+        color: var(--blue);
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 4px;
+      }
+      .wrap {
+        width: min(var(--width), 100% - 2 * var(--gutter));
+        margin: auto;
+      }
+      .row,
+      .brand,
+      .btn,
+      .actions,
+      figcaption,
+      .rail,
+      .logos {
+        display: flex;
+        align-items: center;
+        gap: var(--md);
+      }
+      .row,
+      figcaption,
+      .rail,
+      .logos {
+        justify-content: space-between;
+      }
+      .hero,
+      .sponsors,
+      #identity {
+        background-color: var(--mist);
+        border-bottom: 1px solid var(--rule);
+      }
+      .brand {
+        font: 650 28px var(--display);
+        letter-spacing: -0.045em;
+        gap: 9px;
+      }
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        gap: 10px;
+        background: var(--blue);
+        color: white;
+        border-radius: var(--radius);
+        padding: 0 21px;
+        height: 50px;
+        font-weight: 600;
+        transition: var(--ease);
+      }
+      .btn:hover {
+        background: #1046b6;
+        color: white;
+        box-shadow: var(--lift);
+      }
+      .light {
+        background: white;
+        color: var(--ink);
+        border: 1px solid var(--rule);
+      }
+      .btn svg {
+        width: 19px;
+        height: 19px;
+        fill: currentColor;
+      }
+      .hero {
+        overflow: hidden;
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 32px 32px;
+        background-position: center;
+      }
+      .spread {
+        display: grid;
+        grid-template-columns: 46% 54%;
+        align-items: center;
+      }
+      .hero .wrap {
+        display: grid;
+        align-items: center;
+        position: relative;
+      }
+      .intro {
+        position: relative;
+        z-index: 3;
+      }
+      @media (min-width: 801px) {
+        .hero .wrap {
+          aspect-ratio: 100 / 59;
+        }
+        .intro h1 {
+          font-size: min(12.5vw, 190px);
+        }
+        .hero .intro p {
+          max-width: min(17em, 42%);
+        }
+        .hero figure {
+          position: absolute;
+          inset: 0;
+        }
+        .hero figure > svg {
+          position: absolute;
+          width: 78%;
+          right: -4%;
+          top: -3%;
+          mask-image: linear-gradient(100deg, transparent, #0003 23%, #0009 39%, black 55%);
+        }
+        .hero figcaption {
+          position: absolute;
+          right: 0;
+          bottom: 16px;
+          margin: 0;
+          background: var(--mist);
+          box-shadow: 0 0 12px 6px var(--mist);
+        }
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        letter-spacing: -0.049em;
+        line-height: 1.04;
+      }
+      h1 {
+        font-size: var(--hero);
+        letter-spacing: -0.064em;
+      }
+      h2 {
+        font-size: var(--heading);
+      }
+      .intro p {
+        font-size: var(--lead);
+        letter-spacing: -0.036em;
+        line-height: 1.32;
+        max-width: 17em;
+        margin: 24px 0 0;
+      }
+      .actions {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      figure > svg {
+        display: block;
+        width: 100%;
+        overflow: visible;
+      }
+      figcaption,
+      .rail,
+      code,
+      .tag,
+      .mono {
+        font: 500 var(--code) / 1.5 var(--mono);
+      }
+      figcaption {
+        margin: 0 5%;
+        color: var(--quiet);
+      }
+      figcaption button {
+        width: 34px;
+        height: 32px;
+        border: 1px solid var(--rule);
+        border-radius: 5px;
+        background: var(--mist);
+      }
+      .machine {
+        animation: hovering 4s ease-in-out infinite;
+        animation-delay: var(--delay);
+      }
+      @keyframes hovering {
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+      .tester, .click-ring {
+        animation: explore var(--cycle) ease-in-out var(--delay) infinite;
+      }
+      .click-ring {
+        animation-name: click;
+        animation-timing-function: ease-out;
+      }
+      @keyframes explore {
+        0%, 100% { transform: translate(var(--start)) }
+        18%, 27% { transform: translate(var(--first)) }
+        42% { transform: translate(var(--via)) }
+        60%, 69% { transform: translate(var(--second)) }
+        84% { transform: translate(var(--end)) }
+      }
+      @keyframes click {
+        0%, 17%, 59%, 100% { opacity: 0; transform: scale(.2) }
+        18%, 60% { opacity: .95; transform: scale(.2) }
+        27%, 69% { opacity: 0; transform: scale(1) }
+      }
+      .paused .machine, .paused .tester, .paused .click-ring {
+        animation-play-state: paused;
+      }
+      .sponsors {
+        background: white;
+        padding: 36px 0;
+      }
+      .logos {
+        font: 600 clamp(20px, 2vw, 32px) var(--display);
+        letter-spacing: -0.04em;
+        color: #31495b;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .logos small {
+        font: 500 15px var(--body);
+        letter-spacing: 0;
+        color: var(--quiet);
+      }
+      .demo-link {
+        font: 600 15px var(--body);
+        color: var(--blue);
+      }
+      .demo-link:hover {
+        text-decoration: underline;
+      }
+      .foot-links {
+        display: flex;
+        align-items: center;
+        gap: var(--md);
+      }
+      .logos span:nth-child(3) {
+        font-weight: 500;
+      }
+      .logos span:last-child {
+        font-weight: 700;
+        letter-spacing: -0.06em;
+      }
+      .spread,
+      .nosana {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .25em;
+      }
+      #board,
+      #identity {
+        padding-block: var(--section);
+      }
+      .screen {
+        background: var(--sandbox);
+        color: white;
+        border-radius: var(--panel);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        min-width: 0;
+      }
+      .rail {
+        padding: 16px 22px;
+        border-bottom: 1px solid #ffffff26;
+        color: #c1d3e3;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      #board {
+        background: var(--mist);
+        border-block: 1px solid var(--rule);
+      }
+      #board .row {
+        align-items: end;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      #board .mono {
+        color: var(--quiet);
+        font-size: 14px;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: 1.65fr 1fr;
+        gap: 16px;
+      }
+      .tile {
+        background: white;
+        border-radius: var(--panel);
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        border: 1px solid var(--rule);
+      }
+      .tile h3 {
+        font-size: clamp(21px, 1.9vw, 30px);
+        margin: 12px 0 6px;
+        letter-spacing: -0.03em;
+      }
+      .tile p {
+        font-size: 14px;
+        color: var(--quiet);
+      }
+      .tag {
+        border-radius: var(--badge);
+        display: inline-block;
+        padding: 4px 9px;
+        background: var(--pass-bg);
+        color: var(--pass);
+        font-weight: 600;
+      }
+      .fail {
+        background: var(--bug-bg);
+        color: var(--bug);
+      }
+      .bug {
+        grid-row: span 3;
+        background: var(--bug);
+        color: white;
+        display: block;
+        padding: clamp(22px, 3vw, 48px);
+        border: 0;
+      }
+      .bug h3 {
+        font-size: clamp(32px, 3.45vw, 54px);
+        margin: 22px 0 30px;
+        max-width: 16em;
+      }
+      .bug .tag {
+        font-size: 15px;
+        background: white;
+      }
+      .receipt {
+        padding: 24px;
+        display: grid;
+        gap: 12px;
+        font: 15px var(--mono);
+      }
+      .receipt div,
+      .totals,
+      .replay {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .receipt div:last-child {
+        padding-top: 14px;
+        border-top: 1px dashed #ffffff44;
+      }
+      .receipt strong {
+        color: #ff91a7;
+      }
+      .totals {
+        margin: 24px 0;
+      }
+      .totals span {
+        width: 50%;
+        font: 14px var(--mono);
+      }
+      .totals b {
+        display: block;
+        font: 600 clamp(32px, 3.2vw, 50px) var(--display);
+        letter-spacing: -0.035em;
+      }
+      .replay {
+        width: 100%;
+        padding-top: 16px;
+        border-top: 1px solid #ffffff55;
+        font: 500 13px var(--mono);
+      }
+      .replay:hover {
+        color: #ffe5ea;
+      }
+      .thumb {
+        flex: none;
+        width: 31%;
+        background: var(--sandbox);
+        color: var(--teal);
+        border-radius: 6px;
+        padding: 12px;
+        aspect-ratio: 1.18;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .thumb svg {
+        width: 80%;
+        max-height: 85px;
+      }
+      blockquote {
+        margin: 0 auto;
+        text-align: center;
+        font: 500 clamp(32px, 4.4vw, 68px) / 1.12 var(--display);
+        letter-spacing: -0.045em;
+        padding: var(--section) 5vw;
+      }
+      #identity {
+        padding-block: 44px;
+        border-top: 1px solid var(--rule);
+      }
+      #identity h2 {
+        font-size: 30px;
+        margin-bottom: 28px;
+      }
+      .samples {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr auto;
+        gap: 30px;
+        align-items: center;
+      }
+      .palette {
+        display: flex;
+        gap: 6px;
+      }
+      .palette code {
+        flex: 1;
+        font-size: 11px;
+      }
+      .palette i {
+        display: block;
+        height: 48px;
+        border-radius: 4px;
+        background: var(--color);
+        border: 1px solid #0d1b2a20;
+        margin-bottom: 7px;
+      }
+      .type b {
+        font: 600 25px var(--display);
+        letter-spacing: -0.04em;
+      }
+      footer {
+        padding: 32px 0;
+      }
+      @media (max-width: 1000px) {
+        .btn {
+          padding: 0 14px;
+        }
+        .tile:not(.bug) {
+          padding: 15px;
+          gap: 12px;
+        }
+        .samples {
+          grid-template-columns: 1fr 1fr;
+        }
+        .tiles {
+          grid-template-columns: 1.35fr 1fr;
+        }
+      }
+      @media (max-width: 800px) {
+        .hero .wrap,
+        .spread,
+        .tiles,
+        .samples {
+          grid-template-columns: 1fr;
+        }
+        .hero .wrap {
+          padding: 32px 0 16px;
+          gap: 20px;
+        }
+        .intro p {
+          max-width: 22em;
+        }
+        .intro h1 {
+          font-size: 18vw;
+        }
+        figure {
+          width: min(100%, 540px);
+          margin: auto;
+        }
+        .logos {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          text-align: center;
+        }
+        .logos small {
+          grid-column: span 2;
+        }
+
+        .thumb {
+          width: 95px;
+        }
+        .bug {
+          grid-row: auto;
+        }
+        .type,
+        .samples {
+          gap: 20px;
+        }
+      }
+      @media (max-width: 460px) {
+        .brand {
+          font-size: 22px;
+          gap: 5px;
+        }
+        .btn {
+          font-size: 14px;
+          gap: 7px;
+          padding: 0 12px;
+        }
+        .intro p {
+          margin: 14px 0 0;
+        }
+        .rail,
+        figcaption {
+          font-size: 10px;
+        }
+        .receipt {
+          padding: 17px;
+          font-size: 13px;
+        }
+        .palette code {
+          font-size: 10px;
+        }
+        .actions {
+          gap: 8px;
+        }
+        .thumb {
+          width: 74px;
+        }
+        .samples .btn {
+          height: 40px;
+        }
+      }
+.stage{background-color:var(--sky);background-image:radial-gradient(#a4bfdf 1px,transparent 1px);background-size:16px 16px;border-radius:var(--panel);padding:24px 6% 30px;position:relative;box-shadow:inset 0 0 0 1px #aac8ec88}
+.stage code,.stage small{font:500 var(--small)/1.4 var(--mono)}
+.stage>.between{margin-bottom:22px}
+.rec,.restart{background:white;border-radius:var(--pill);box-shadow:0 2px 5px #15397117;padding:7px 12px;font-size:13px;font-weight:600}
+.rec:before{content:'';display:inline-block;width:8px;height:8px;background:var(--bug);border-radius:50%;margin-right:7px}
+.restart:hover{color:var(--blue)}
+.shop{background:white;box-shadow:var(--lift);border-radius:var(--tile);width:91%;padding:20px 24px 32px;position:relative}
+.shop strong{font-size:18px;letter-spacing:-.03em}
+.product{margin:16px 0;display:flex;align-items:center;gap:14px;border-top:var(--border);padding-top:16px}
+.product svg{width:76px;height:76px;background:var(--mist);border-radius:14px}
+.product b{margin-left:auto}
+.product small{display:block;color:var(--quiet);font-size:12px}
+.coupon{display:flex;gap:8px;position:relative}
+.coupon code{border:1px solid #99b9fc;box-shadow:0 0 0 3px #1f5bd810;flex:1;padding:12px;border-radius:var(--control);font-weight:600}
+.apply{background:var(--ink);color:white;border-radius:var(--control);width:100px;font-weight:600;box-shadow:var(--press)}
+.apply:active,.clicking .apply{transform:scale(.92)}
+.pointer{position:absolute;right:7px;top:58%;width:40px;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 3px #00226933)}
+.pointer svg{width:32px;height:34px}
+.pointer b{position:absolute;left:21px;top:26px;background:var(--blue);color:white;border-radius:4px 14px 14px 14px;padding:4px 11px;font-size:13px;white-space:nowrap}
+.total{margin-top:18px;padding-right:20%;font-size:18px}
+.alert{background:var(--bug);color:white;border-radius:var(--tile);box-shadow:inset 0 -4px 0 var(--bug-deep)}
+.alert{margin:-14px 0 0 auto;position:relative;width:94%;padding:20px 24px 24px;transform:rotate(-2deg);box-shadow:0 5px 0 var(--bug-deep),0 15px 24px -10px #9e002d55}
+.alert strong{font-size:clamp(26px,2.9vw,44px);line-height:1;letter-spacing:-.045em;font-weight:800}
+.alert p{font-size:clamp(16px,1.4vw,22px);margin-top:8px;font-weight:600}
+.alert a{font-size:28px;line-height:1}
+.running .alert{visibility:hidden}
+.found .alert{animation:pop var(--reveal) var(--snap)}
+@keyframes pop{from{transform:translateY(18px) rotate(3deg) scale(.88);opacity:.3}}
+
+      .between {display:flex;justify-content:space-between;align-items:center}
+      #how {display:block;padding-top:clamp(32px, 3.5vw, 56px)}
+      .walkthrough {display:grid;grid-template-columns: 2fr 3fr;gap:clamp(20px,4vw,64px);margin-top:36px}
+      .chapters {display:grid;gap:14px}
+      .chapters button {
+        text-align:left;padding:18px 22px;border:1px solid var(--rule);
+        border-radius:var(--panel);box-shadow:0 3px 0 var(--mist);
+        transition:border-color var(--ease),box-shadow var(--ease)
+      }
+      .chapters button:hover,.chapters [aria-pressed=true] {
+        border-color:var(--blue);box-shadow:0 3px 0 var(--blue);background:#f6faff
+      }
+      .chapters code {color:var(--blue);font-weight:600}
+      .chapters b {display:block;font:600 clamp(21px,2vw,29px)/1.1 var(--display);letter-spacing:-.035em;margin:10px 0 6px}
+      .chapters small {display:block;color:var(--quiet);font-size:15px}
+      .vms {display:flex;gap:4px}
+      .vms i {width:14px;height:10px;border:1px solid var(--pass);background:var(--pass-bg);border-radius:2px}
+      [aria-pressed=true] .vms i {background:var(--teal)}
+      .stage {display:flex;flex-direction:column;justify-content:center;min-width:0}
+      .stage .shop {box-shadow:var(--shadow)}
+      .stage .apply:hover {color:white;background:var(--blue)}
+      .coupon code {min-height:46px}
+      .coupon code:empty:before {content:'Coupon';color:var(--quiet);font-weight:400}
+      .transport {display:flex;gap:12px;align-items:center;margin-top:32px}
+      .transport button {background:var(--blue);color:white;width:82px;padding:8px;border-radius:8px;font:600 14px var(--body)}
+      .transport input {flex:1;min-width:0;width:0;accent-color:var(--blue);cursor:pointer}
+      .transport code {font-size:12px}
+      .alert a:hover {color:white;text-decoration:underline}
+      @media(max-width:950px){
+        .walkthrough {grid-template-columns:1fr}
+        .chapters {grid-template-columns:repeat(3,1fr)}
+        .chapters button {padding:15px}
+        .chapters .between span {display:none}
+      }
+      @media(max-width:700px){
+        .chapters {grid-template-columns:1fr;gap:8px}
+        .chapters button {padding:12px 16px}
+        .chapters .between span {display:flex}
+        .chapters b {margin:5px 0}
+        .stage {padding:16px 12px}
+        .stage .shop {padding:15px 12px 29px;width:96%}
+        .product {font-size:14px;gap:8px}
+        .product svg {width:45px;height:45px}
+        .apply {width:76px}
+        .pointer {right:0}
+        .pointer b {left:0;padding:3px 6px}
+        .alert {padding:16px;width:96%}
+        .rec,.restart {font-size:12px;padding:6px 8px}
+        .transport {gap:6px}
+      }
+      @media(prefers-reduced-motion:reduce){
+        .found .alert {animation:none}
+        .chapters button {transition:none}
+      }
+    
+      /* layout tune: use more of wide screens, title sits further left; airier section seams */
+      :root { --width: 1600px; --gutter: 4vw; }
+      #how { padding-bottom: var(--section); }
+      #board { border-top: 0; }
+      #board .row { margin-bottom: 40px; }
+</style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="intro">
+            <h1>Clickcrew</h1>
+            <p>
+              AI testers click through your pull request on their own computers
+              and send you the video.
+            </p>
+          </div>
+          <figure>
+            <svg
+              viewBox="0 0 660 540"
+              role="img"
+              aria-label="Four isolated computer workstations on a shared blueprint"
+            >
+              <defs>
+                <linearGradient id="glass" x2="0.8" y2="1">
+                  <stop stop-color="#fcffff" />
+                  <stop offset="1" stop-color="#a2c9ff" />
+                </linearGradient>
+                <linearGradient id="side">
+                  <stop stop-color="#6ba2ff" />
+                  <stop offset="1" stop-color="#225ad0" />
+                </linearGradient>
+                <pattern
+                  id="vents"
+                  width="5"
+                  height="5"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path d="M0 0V5" stroke="#113d99" stroke-width="2" />
+                </pattern>
+                <pattern
+                  id="keys"
+                  width="10"
+                  height="8"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="8" height="6" fill="#fff" stroke="#255cce" />
+                </pattern>
+                <g
+                  id="plate"
+                  stroke="#1f5bd8"
+                  stroke-width="1.3"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M-143 21 0-53 143 21 0 96Z"
+                    fill="#1749ab"
+                    opacity=".12"
+                    stroke="none"
+                  />
+                  <path d="M-143 0V14L0 89 143 14V0" fill="url(#side)" />
+                  <path d="M-143 0V14L0 89V75" fill="#a3c6ff" />
+                  <path d="M-143 0 0-75 143 0 0 75Z" fill="url(#glass)" />
+                  <path
+                    d="M-130 0 0-68 130 0 0 68Z"
+                    fill="none"
+                    stroke-dasharray="3 4"
+                    opacity=".6"
+                  />
+                  <path d="M-132 13l26 14m4 2 5 3" stroke-width="3" />
+                  <path d="M11 76l25-13" stroke="#75fff1" stroke-width="4" />
+                </g>
+                <clipPath id="display">
+                  <rect x="10" y="20" width="71" height="55" rx="5" />
+                </clipPath>
+                <path id="arrow" d="M0 0 23 14 13 16 19 25 14 28 8 18 0 25Z"
+                  fill="white" stroke="#9dbfff" stroke-linejoin="round" />
+                <g
+                  id="pc"
+                  stroke="#174db9"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M-86-7 18-53 100-3 2 42Z"
+                    fill="#1f5bd8"
+                    opacity=".15"
+                    stroke="none"
+                  />
+                  <path d="M-81-42 1-84 92-37 10 6Z" fill="url(#glass)" />
+                  <path d="M10 6 92-37V-14L10 29Z" fill="url(#side)" />
+                  <path d="M-81-42 10 6V29L-81-19Z" fill="#e2f2ff" />
+                  <path d="M-71-27l25 13m12-6 32 17" stroke-width="3" />
+                  <circle cx="0" cy="10" r="3.5" fill="#2ec4b6" />
+                  <g transform="matrix(1 .525 0 1 -68 -134)">
+                    <path d="M0 0 46-48H137L91 0Z" fill="url(#glass)" />
+                    <path d="M91 0 137-48V47L91 95Z" fill="url(#side)" />
+                    <path d="M101 3 127-24V5L101 32Z" fill="url(#vents)" />
+                    <rect width="91" height="95" rx="5" fill="url(#glass)" />
+                    <rect
+                      x="8"
+                      y="8"
+                      width="75"
+                      height="69"
+                      rx="8"
+                      fill="#09131f"
+                      stroke-width="3"
+                    />
+                    <path d="M15 19H76" stroke="#4e698f" stroke-width="1" />
+                    <path d="M16 14h3m3 0h3m3 0h3" stroke="#2ec4b6" />
+                    <path d="M62 86h13" stroke-width="3" />
+                    <circle cx="82" cy="86" r="2" fill="#2ec4b6" />
+                  </g>
+                  <g transform="matrix(.94 .49 -.88 .46 -75 -11)">
+                    <rect width="92" height="32" y="4" fill="#7faaff" />
+                    <rect width="92" height="32" fill="url(#keys)" />
+                    <path d="M30 28h33" stroke="white" stroke-width="5" />
+                  </g>
+                </g>
+              </defs>
+              <g
+                stroke="#3870c7"
+                stroke-dasharray="4 5"
+                opacity=".66"
+                fill="none"
+              >
+                <path
+                  d="M10 290 330 122 650 290 330 459ZM10 290l320 168 320-168M330 20V527M15 170l632 331M645 170 13 501M5 390 640 57M655 390 20 57"
+                />
+              </g>
+              <g id="fleet"></g>
+            </svg>
+            <figcaption>
+              <span>[ 04 / 04 ] &nbsp; Daytona sandboxes</span
+              ><button id="motion" aria-label="Pause animation">Ⅱ</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="wrap spread" id="how">
+        <h2>How it works</h2>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kettle" viewBox="0 0 100 100">
+<linearGradient id="glaze"><stop stop-color="#113ea5"/><stop offset=".32" stop-color="#498cff"/><stop offset=".74" stop-color="#1f5bd8"/><stop offset="1" stop-color="#123580"/></linearGradient>
+<ellipse cx="51" cy="82" rx="36" ry="5" fill="#c2d3df"/>
+<path d="M67 36C99 19 100 64 72 68" fill="none" stroke="#132437" stroke-width="7"/>
+<path d="M38 49C17 57 24 28 5 30L8 36C17 36 10 69 40 70Z" fill="#154dbb"/>
+<path d="M36 29Q30 31 22 74Q21 83 51 83T79 74Q72 32 65 29Z" fill="url(#glaze)"/>
+<ellipse cx="50" cy="30" rx="16" ry="4" fill="#132437"/><ellipse cx="50" cy="28" rx="15" ry="3" fill="#3975ec"/>
+<rect x="45" y="21" width="10" height="7" rx="3" fill="#132437"/>
+<path d="M24 76Q50 82 77 76" stroke="#142239" stroke-width="4" fill="none"/>
+</symbol>
+</svg>
+        <div class="walkthrough">
+          <div class="chapters">
+            <button>
+              <code class="between">[ 01 / Plan ]<span>checkout.ts</span></code>
+              <b>Plan from the diff</b>
+              <small>Gemini reads the pull request and plans four tests, including a check that SAVE10 takes 10% off.</small>
+            </button>
+            <button>
+              <code class="between">[ 02 / Execute ]<span class="vms" aria-hidden="true"><i></i><i></i><i></i><i></i></span></code>
+              <b>Click like a customer</b>
+              <small>Four testers run in parallel in four Daytona sandboxes. Tester 04 types SAVE10 and clicks Apply.</small>
+            </button>
+            <button>
+              <code class="between">[ 03 / Replay ]<span>↗ 00:03</span></code>
+              <b>Video &amp; verdict on the board</b>
+              <small>Jump to the failed check. The tester expected $79.20 and saw $78.00. Every bug gets a second opinion: an open model on Nosana's GPU network re-reads the screenshot and the diff, then confirms the bug and points at the line that caused it.</small>
+            </button>
+          </div>
+          <div class="stage" id="demo" aria-label="Recorded checkout simulation">
+<div class="between"><span class="rec">Tester 04 · Checkout</span><button class="restart">↻ &nbsp;Replay</button></div>
+<div class="shop">
+<div class="between"><strong>kettle-shop</strong><small>Checkout</small></div>
+<div class="product"><svg aria-label="Blue kettle" role="img"><use href="#kettle"/></svg><div>Pour-over kettle<small>Cobalt · 1 L</small></div><b>$88.00</b></div>
+<div class="coupon"><code id="code">SAVE10</code><button class="apply">Apply</button>
+<span class="pointer" aria-hidden="true"><svg viewBox="0 0 32 34"><path d="M2 2 29 14 18 17 26 26 20 32 12 22 8 31Z" fill="#1F5BD8" stroke="white" stroke-linejoin="round" stroke-width="2"/></svg><b>AI 04</b></span></div>
+<div class="between total">Total <b id="price">$78.00</b></div>
+</div>
+<div class="alert"><div class="between"><strong>✕ BUG FOUND</strong><a href="/demo" aria-label="View bug on the live board">↗</a></div><p>SAVE10 takes $10 off instead of 10%.</p></div>
+
+          <div class="transport">
+            <button id="toggle">▶ Play</button>
+            <input type="range" id="seek" min="0" max="4000" step="10" value="0" aria-label="Checkout playback position">
+            <code id="time">00:00 / 00:04</code>
+          </div>
+        </div>
+        </div>
+      </section>
+      <section id="board">
+        <div class="wrap">
+          <div class="row">
+            <h2>Live board</h2>
+            <span class="mono">kettle-shop / feat/save10-discount · <a class="demo-link" href="/demo">Open live demo →</a></span>
+          </div>
+          <div class="tiles">
+            <article class="tile bug">
+              <span class="tag fail">✕ BUG FOUND</span>
+              <h3>SAVE10 takes $10 off instead of 10%.</h3>
+              <div class="screen">
+                <div class="rail">
+                  <span>04 / Checkout</span
+                  ><span id="timer">00:04 / 00:04</span>
+                </div>
+                <div class="receipt" aria-live="polite">
+                  <div>Kettle × 1 <b>$88.00</b></div>
+                  <div id="coupon">SAVE10 <strong>−$10.00</strong></div>
+                  <div>Total <strong id="total">$78.00</strong></div>
+                </div>
+              </div>
+              <div class="totals">
+                <span>Expected<b>$79.20</b></span
+                ><span>Saw<b>$78.00</b></span>
+              </div>
+              <button class="replay" id="replay">
+                <span>▶ Replay checkout</span><span>04s</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+      <blockquote>“Four fresh computers.<br />Video proof on every pull request.”</blockquote>
+      <div class="sponsors">
+        <div class="wrap logos">
+          <small>Sponsored by</small>
+          <span>Daytona</span>
+          <span>Qwen Cloud</span>
+          <span class="nosana">
+            <svg viewBox="0 0 34 30" width="1.1em" height="1em" fill="currentColor" aria-hidden="true">
+              <path id="nosana-half" d="M9.57 2.73A5.05 4.95 0 0 0 0 4.94V29.36H3.34V4.94A1.72 1.68 0 0 1 6.59 4.19L17.83 26.1H14.09L8.23 14.68H4.5L12.04 29.36H23.24Z"/>
+              <use href="#nosana-half" transform="translate(34 29.36) rotate(180)"/>
+            </svg>
+            Nosana
+          </span>
+          <span>Alook</span>
+        </div>
+      </div>
+
+    </main>
+    <footer class="wrap row">
+      <a class="brand" href="#">Clickcrew</a
+      ><span class="foot-links"
+        ><a class="demo-link" href="/demo">Open live demo →</a
+        ><a href="https://github.com/Collaboration95/clickcrew">GitHub ↗</a></span
+      >
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      $("#fleet").innerHTML = [
+        [330, 164, 5.2, "18px,32px", "48px,26px", "42px,37px", "25px,43px", "15px,39px"],
+        [164, 260, 6.1, "50px,40px", "23px,29px", "36px,26px", "53px,36px", "31px,43px"],
+        [496, 260, 4.7, "30px,24px", "19px,41px", "33px,37px", "51px,29px", "44px,43px"],
+        [330, 357, 5.6, "21px,43px", "48px,40px", "54px,26px", "27px,28px", "37px,36px"],
+      ]
+        .map(
+          ([x, y, cycle, start, first, via, second, end], i) =>
+            `<g transform="translate(${x} ${y})">
+              <use href="#plate"/>
+              <g class="machine" style="--delay:-${i}s">
+                <use href="#pc"/>
+                <g transform="matrix(1 .525 0 1 -68 -134)" clip-path="url(#display)">
+                  <g class="tester" style="--cycle:${cycle}s;--start:${start};--first:${first};--via:${via};--second:${second};--end:${end}">
+                    <circle class="click-ring" r="11" fill="none" stroke="#75fff1" stroke-width="2"/>
+                    <use href="#arrow"/>
+                  </g>
+                </g>
+              </g>
+              <text transform="matrix(1 -.525 0 1 89 37)" font-family="monospace" font-weight="bold" font-size="11" fill="white">VM-0${i + 1}</text></g>`,
+        )
+        .join("");
+      const motion = $("#motion");
+      function setPaused(paused) {
+        $("figure").classList.toggle("paused", paused);
+        motion.textContent = paused ? "▶" : "Ⅱ";
+        motion.setAttribute(
+          "aria-label",
+          paused ? "Play animation" : "Pause animation",
+        );
+      }
+      setPaused(matchMedia("(prefers-reduced-motion: reduce)").matches);
+      motion.onclick = () =>
+        setPaused(!$("figure").classList.contains("paused"));
+      const names = [
+        "Add to cart",
+        "Update quantity",
+        "Invalid code",
+        "Apply SAVE10",
+      ];
+      const demo = $("#demo"), seek = $("#seek"), toggle = $("#toggle");
+      const chapters = [...document.querySelectorAll(".chapters button")];
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      let elapsed = 0, start = 0, frameId = 0, active = -1;
+      const clamp = n => Math.max(0, Math.min(1, n));
+      function render(ms) {
+        elapsed = Math.min(ms, 4000);
+        const step = elapsed < 900 ? 0 : elapsed < 3000 ? 1 : 2;
+        if (step !== active) {
+          active = step;
+          chapters.forEach((button,i) => button.setAttribute("aria-pressed", i === step));
+          demo.classList.toggle("running", step !== 2);
+          demo.classList.toggle("found", step === 2);
+          $("#price").textContent = step === 2 ? "$78.00" : "$88.00";
+        }
+        seek.value = elapsed;
+        $("#time").textContent = "00:0" + Math.floor(elapsed / 1000) + " / 00:04";
+        $("#code").textContent = "SAVE10".slice(0, Math.max(0, 1 + Math.floor((elapsed - 1500)/145)));
+        const clicking = elapsed >= 2840 && elapsed < 3000;
+        demo.classList.toggle("clicking", clicking);
+        const ease = x => (1 - Math.cos(Math.PI * clamp(x))) / 2;
+        const enter = ease((elapsed - 900)/550), apply = ease((elapsed - 2320)/520);
+        const x = (-30 * (1-enter) - $(".coupon").clientWidth * .66 * enter) * (1-apply);
+        $(".pointer").style.transform = reduced.matches ? "" :
+          "translate("+x+"px,"+(-90*(1-enter))+"px) scale("+(clicking ? .8 : 1)+")";
+      }
+      function pause() {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+        toggle.textContent = elapsed === 4000 ? "↻ Replay" : "▶ Play";
+        demo.getAnimations({subtree:true}).forEach(animation => animation.pause());
+      }
+      function tick(now) {
+        render(Math.max(0, now-start));
+        if (elapsed === 4000) pause();
+        else frameId = requestAnimationFrame(tick);
+      }
+      function play(ms) {
+        cancelAnimationFrame(frameId);
+        render(ms);
+        start = performance.now()-ms;
+        toggle.textContent = "Ⅱ Pause";
+        demo.getAnimations({subtree:true}).forEach(animation => animation.play());
+        frameId = requestAnimationFrame(tick);
+      }
+      toggle.onclick = () => frameId ? pause() : play(elapsed === 4000 ? 0 : elapsed);
+      $(".restart").onclick = () => play(0);
+      $(".apply").onclick = () => play(2840);
+      chapters.forEach((button,i) => button.onclick = () => {
+        if (matchMedia("(max-width:950px)").matches) demo.scrollIntoView({block:"center"});
+        play([0,900,3000][i]);
+      });
+      seek.oninput = () => {
+        render(Number(seek.value));
+        if (frameId) start = performance.now()-elapsed;
+        else {
+          demo.getAnimations({subtree:true}).forEach(animation => animation.finish());
+          pause();
+        }
+      };
+      render(reduced.matches ? 4000 : 0);
+      pause();
+      if (!reduced.matches) {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          if (!frameId && elapsed === 0) play(0);
+        }, {threshold:0.5});
+        observer.observe(demo);
+      }
+      const drawings = [
+        "M8 14h9l10 33h39l8-24H21M32 59h1m27 0h1M41 10v22m-11-11h22",
+        "M5 16h70v38H5zM13 35h12m30 0h12m-6-6v12M35 30q5-9 10 0l-10 12h11",
+        "M5 15h70v13a7 7 0 0 0 0 14v13H5V42a7 7 0 0 0 0-14zM31 26l18 18m0-18L31 44",
+      ];
+      drawings.forEach((path, i) =>
+        $(".tiles").insertAdjacentHTML(
+          "beforeend",
+          `<article class="tile"><div class="thumb"><svg viewBox="0 0 80 70" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="tag">✓ PASS</span><h3>${names[i]}</h3><p>${["Kettle added at $88.00", "Two kettles total $176.00", "Unknown code rejected"][i]}</p></div></article>`,
+        ),
+      );
+      let interval;
+      $("#replay").onclick = () => {
+        clearInterval(interval);
+        let t = 0;
+        function frame() {
+          $("#timer").textContent = "00:0" + t + " / 00:04";
+          $("#coupon").innerHTML =
+            ["Enter discount code", "Typing SAVE10…", "Applying SAVE10…"][t] ||
+            "SAVE10 <strong>−$10.00</strong>";
+          $("#total").textContent = t < 3 ? "$88.00" : "$78.00";
+          $("#replay span").textContent =
+            t < 4 ? "↻ Restart checkout" : "▶ Replay checkout";
+          if (t++ === 4) clearInterval(interval);
+        }
+        frame();
+        interval = setInterval(frame, 1000);
+      };
+      if ($(".palette")) for (const key of ["mist", "paper", "blue", "teal", "ink"]) {
+        const hex = getComputedStyle(document.documentElement)
+          .getPropertyValue("--" + key)
+          .trim();
+        $(".palette").insertAdjacentHTML(
+          "beforeend",
+          `<code><i style="--color:${hex}"></i>${hex}</code>`,
+        );
+      }
+    </script>
+  </body>
+</html>
