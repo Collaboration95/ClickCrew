@@ -25,6 +25,8 @@ Unit tests check the code you thought to test. Nobody checks what a customer act
 
 ![A Clickcrew session: the SAVE10 bug found, expected $54.00 vs saw $50.00, confirmed by a second model on Nosana, with the action trace](assets/screens/board.png)
 
+![Focus view for one tester: the free-shipping bug at $50.00, expected vs saw, confirmed on Nosana, with the charter and each step](assets/screens/focus.png)
+
 ![Past sessions: every pull request checked, with passes, bugs, duration and where it ran](assets/screens/sessions.png)
 
 ## Inside the crew
