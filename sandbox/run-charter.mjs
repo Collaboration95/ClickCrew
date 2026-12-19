@@ -30,15 +30,17 @@ function gitBundle(head) {
 }
 
 // Model calls go out from inside the sandbox. On Daytona Tier 1/2 egress is allowlisted:
-// *.googleapis.com (Gemini) is allowed. Qwen Cloud (qwencloudapi.com) and Nosana are NOT on
-// the list, so with LLM_PROVIDER=qwen point QWEN_BASE_URL at dashscope-intl.aliyuncs.com
-// or proxy the call from the host.
+// *.googleapis.com (Gemini) and dashscope*.aliyuncs.com (Qwen) are allowed; qwencloudapi.com and
+// Nosana are NOT. So the in-sandbox agent reaches Qwen through dashscope-intl (QWEN_SANDBOX_BASE_URL),
+// while the planner (host) uses QWEN_BASE_URL and the Nosana second opinion runs on the host.
 const sandboxEnv = () => ({
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
-  DASHSCOPE_API_KEY: process.env.DASHSCOPE_API_KEY || '',
+  QWEN_API_KEY: process.env.QWEN_API_KEY || process.env.DASHSCOPE_API_KEY || '',
+  QWEN_BASE_URL: process.env.QWEN_SANDBOX_BASE_URL || 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
   LLM_PROVIDER: process.env.LLM_PROVIDER || 'gemini',
+  ...(process.env.AGENT_PROVIDER ? { AGENT_PROVIDER: process.env.AGENT_PROVIDER } : {}),
   ...(process.env.AGENT_MODEL ? { AGENT_MODEL: process.env.AGENT_MODEL } : {}),
-  ...(process.env.QWEN_BASE_URL ? { QWEN_BASE_URL: process.env.QWEN_BASE_URL } : {}),
+  ...(process.env.QWEN_AGENT_MODEL ? { QWEN_AGENT_MODEL: process.env.QWEN_AGENT_MODEL } : {}),
 });
 
 export async function runCharter(charter, outDir, { head, driver }) {

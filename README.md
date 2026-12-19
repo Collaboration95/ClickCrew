@@ -58,7 +58,7 @@ flowchart LR
 | **Daytona** | One sandbox per tester, booted from a prebuilt Playwright snapshot (`npm run setup:daytona`). Each clones the PR, runs the app on its own localhost and records a browser session. |
 | **Gemini** | The planner that turns a diff into charters, and the vision agent that decides each click from a screenshot. |
 | **Nosana** | A second opinion on every reported bug from an open model ([`nosana.mjs`](nosana.mjs), `qwen/qwen3.8-27b` by default) served on Nosana's GPU network. It sees the screenshot, the tester's claim and the diff, and confirms or disputes the bug. |
-| **Qwen Cloud** | Swappable provider: `LLM_PROVIDER=qwen` sends the same planner and agent calls to Qwen's OpenAI-compatible endpoint. <!-- TODO verify end to end --> |
+| **Qwen Cloud** | A drop-in model provider for both AI roles: `PLAN_PROVIDER=qwen` has `qwen4-max` plan the tests on the host, and `AGENT_PROVIDER=qwen` has `qwen3.7-plus` drive the browser from inside each sandbox (through `dashscope-intl.aliyuncs.com`, which Daytona's egress allowlist allows). If the Qwen key is missing or out of credit, the call falls back to Gemini and the board shows which model actually answered. `npm run check:qwen` verifies the key with one text call and one screenshot call. |
 | **Alook** | Results posted to your team's Alook room, and checks triggered from chat. Set `ALOOK_WEBHOOK_URL` and each finished run posts its verdicts, bugs and video links. A coding agent in the room can run `npm run check -- --head feat/x`. |
 
 ## Run locally
@@ -85,6 +85,7 @@ npm run start:docker      # http://localhost:4400
 export DAYTONA_API_KEY=...   # or put it in .env
 npm run setup:daytona        # one-time: builds the tester snapshot
 npm run check:daytona        # create, echo, upload, download, session, egress, delete: PASS/FAIL each
+npm run check:qwen           # optional: verify a Qwen Cloud key
 npm run start:daytona
 ```
 
@@ -98,7 +99,7 @@ Open **http://localhost:4400**, go to **Sessions** and press **Run checks on thi
 | `NOSANA_API_KEY` | Turns on the second opinion for each bug |
 | `PR_COMMENT=1` | Posts the verdicts as a comment on the PR (uses `gh`) |
 | `ALOOK_WEBHOOK_URL` | Posts each finished run to an Alook room |
-| `LLM_PROVIDER` | `gemini` (default) or `qwen` (needs `DASHSCOPE_API_KEY`) |
+| `LLM_PROVIDER` · `PLAN_PROVIDER` · `AGENT_PROVIDER` | `gemini` (default) or `qwen` (needs `QWEN_API_KEY`), for all roles or one. See [`.env.example`](.env.example) |
 | `REPO_DIR` | The app repo to test (default `../kettle-shop`) |
 
 ## Open source

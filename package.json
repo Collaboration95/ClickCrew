@@ -10,7 +10,8 @@
     "start:docker": "RUNNER=docker node server.mjs",
     "start:daytona": "RUNNER=daytona node --env-file-if-exists=.env server.mjs",
     "build:docker": "node -e \"import('./sandbox/image.mjs').then(m=>process.stdout.write(m.dockerfile()))\" | docker build -t clickcrew-playwright -",
-    "check": "node --env-file-if-exists=.env cli.mjs"
+    "check": "node --env-file-if-exists=.env cli.mjs",
+    "check:qwen": "node --env-file-if-exists=.env check-qwen.mjs"
   },
   "keywords": [],
   "author": "",

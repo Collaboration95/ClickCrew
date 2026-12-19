@@ -8,3 +8,4 @@ runs/
 *.md
 !README.md
 hack/
+!.env.example
