@@ -1,0 +1,42 @@
+<!-- 1 · The problem, two-sided: more code ships than anyone clicks through, so the bug lives on the screen.
+     Visual: the real SAVE10 checkout, the coupon line stamped as the bug. Arrival: rows run in, receipt rises,
+     the bug stamp lands, the marker draws. -->
+<section class="slide" id="s1">
+  <h2 data-enter>AI writes the code.<br>Nobody <span class="mk">clicks through</span> it.</h2>
+
+  <div class="rows-l">
+    <div class="flow-row" data-enter style="--t:.2"><span class="chip">Coding agents</span><i class="conn"></i><span>more pull requests than anyone can check</span></div>
+    <div class="flow-row" data-enter style="--t:.35"><span class="chip">Review and unit tests</span><i class="conn"></i><span>read the code, never see the screen</span></div>
+  </div>
+
+  <div class="receipt card rise" style="--t:.3">
+    <div class="r-head"><span class="dot"></span>Kettle shop · checkout</div>
+    <div class="r-line"><span>Subtotal</span><span>$60.00</span></div>
+    <div class="r-line coupon"><span>SAVE10 <em>10% off</em></span><span>−$10.00</span></div>
+    <div class="r-total"><span>Total</span><span class="saw">$50.00</span></div>
+    <div class="r-exp">should be <b>$54.00</b></div>
+    <div class="bugstamp stamp" style="--t:.8">BUG</div>
+  </div>
+
+  <p class="answer" data-enter style="--t:1"><b>Clickcrew</b> sends AI testers to click through every pull request.</p>
+  <aside class="notes"><b>Say</b>AI agents write more code than ever, and open more pull requests than any team can click through. Review reads the diff; unit tests check what you thought to test. Nobody actually clicks through the change like a customer. Here: a PR adds a 10%-off coupon. The code takes ten dollars off instead. Every test passes. A customer would see it in two seconds.<b>Do</b>Point at the receipt.</aside>
+</section>
+
+<style>
+#s1{--field:var(--f1)}
+#s1 h2{font-size:96px;line-height:1.06;max-width:1000px}
+#s1 .rows-l{margin-top:70px;display:flex;flex-direction:column;gap:30px}
+#s1 .flow-row span:last-child{font-weight:500;color:rgba(255,255,255,.9)}
+#s1 .receipt{position:absolute;right:110px;top:150px;width:560px;padding:40px 44px 46px;transform:rotate(2.5deg)}
+#s1 .r-head{display:flex;align-items:center;gap:12px;font:600 24px/1 var(--f);color:var(--ink-2);padding-bottom:26px;border-bottom:1.5px dashed var(--line)}
+#s1 .dot{width:14px;height:14px;border-radius:50%;background:var(--teal)}
+#s1 .r-line,#s1 .r-total{display:flex;justify-content:space-between;font:500 34px/1 var(--f);padding:22px 0}
+#s1 .coupon{color:var(--bug);font-weight:700;background:#ffe8ed;margin:0 -18px;padding:22px 18px;border-radius:14px}
+#s1 .coupon em{font-style:normal;font-weight:500;color:var(--ink-2);font-size:26px;margin-left:8px}
+#s1 .r-total{font-weight:800;font-size:46px;border-top:1.5px dashed var(--line);margin-top:10px;padding-top:26px}
+#s1 .r-exp{font:500 28px/1 var(--f);color:var(--ink-2);text-align:right}
+#s1 .r-exp b{color:var(--pass);font-weight:800}
+#s1 .bugstamp{position:absolute;right:-30px;top:-34px;padding:12px 26px;border-radius:14px;background:var(--bug);color:#fff;font:800 40px/1 var(--f);letter-spacing:.04em;transform:rotate(9deg);box-shadow:0 14px 30px -10px rgba(140,0,30,.6)}
+#s1 .answer{position:absolute;left:var(--pad-x);bottom:var(--pad-y);font:500 40px/1.2 var(--f);color:rgba(255,255,255,.88)}
+#s1 .answer b{color:#fff;font-weight:800}
+</style>

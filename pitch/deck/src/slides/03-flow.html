@@ -1,0 +1,59 @@
+<!-- 3 · How the pieces talk to each other, by role. Left to right: the PR, the planner, four computers clicking,
+     the double-check, the team room. Arrival: each stop lands in turn and the connectors draw between them. -->
+<section class="slide" id="s3">
+  <h2 data-enter>One pull request in. Four videos out.</h2>
+
+  <div class="pipe">
+    <div class="stop" data-enter style="--t:.15">
+      <div class="node card"><div class="pr"><b>#1</b><span>Add SAVE10 coupon</span><i>+12 −3</i></div></div>
+      <p>Pull request</p>
+    </div>
+    <i class="conn draw" style="--t:.3"></i>
+    <div class="stop" data-enter style="--t:.35">
+      <div class="node card plans"><span>Coupon takes 10%</span><span>Coupon on phone</span><span>Checkout still works</span><span>Cart still works</span></div>
+      <p>Plan the tests<small>Gemini · Qwen</small></p>
+    </div>
+    <i class="conn draw" style="--t:.5"></i>
+    <div class="stop wide" data-enter style="--t:.55">
+      <img class="fleet" src="../assets/fleet.svg" alt="">
+      <p>Four computers click<small>Daytona</small></p>
+    </div>
+    <i class="conn draw" style="--t:.7"></i>
+    <div class="stop" data-enter style="--t:.75">
+      <div class="node card verdicts"><span class="ok">pass</span><span class="ok">pass</span><span class="bad">bug</span><span class="bad">bug</span><em>confirmed</em></div>
+      <p>Double-check<small>Nosana</small></p>
+    </div>
+    <i class="conn draw" style="--t:.9"></i>
+    <div class="stop" data-enter style="--t:.95">
+      <div class="node card room"><span class="msg bot">SAVE10 takes $10 off</span><span class="msg me">why?</span><span class="msg bot">fix pushed, re-checking</span></div>
+      <p>Team room<small>Alook</small></p>
+    </div>
+  </div>
+  <aside class="notes"><b>Say</b>A pull request comes in. A planner reads the diff and writes four test plans: half test the change, half check nothing else broke. Each plan gets its own computer that opens the app and clicks like a person, recording everything. Every bug gets a second opinion from a different model, then lands in the team's chat with the video, where an agent explains it and pushes the fix.</aside>
+</section>
+
+<style>
+#s3{--field:var(--f3)}
+#s3 h2{font-size:88px}
+#s3 .pipe{position:absolute;left:80px;right:80px;top:330px;display:flex;align-items:center;gap:14px}
+#s3 .stop{display:flex;flex-direction:column;align-items:center;gap:30px;flex:none}
+#s3 .stop p{display:flex;flex-direction:column;align-items:center;gap:8px;font:700 32px/1.1 var(--f);color:#fff;letter-spacing:-.02em;text-align:center}
+#s3 .stop small{font:500 24px/1 var(--f);color:var(--mint);letter-spacing:0}
+#s3 .node{width:270px;height:300px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#s3 .conn{flex:1;color:#fff;opacity:.65;min-width:30px;margin-top:-80px}
+#s3 .pr{display:flex;flex-direction:column;gap:14px}
+#s3 .pr b{font:800 64px/1 var(--f);color:var(--ink);letter-spacing:-.04em}
+#s3 .pr span{font:600 28px/1.15 var(--f)}
+#s3 .pr i{font:600 24px/1 var(--m);font-style:normal;color:var(--pass)}
+#s3 .plans span{font:600 22px/1.2 var(--f);padding:12px 14px;border-radius:12px;background:#eef5f7;box-shadow:0 0 0 1px var(--line) inset}
+#s3 .wide .fleet{width:420px;height:300px;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,8,40,.35))}
+#s3 .verdicts{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:12px}
+#s3 .verdicts span{font:800 26px/1 var(--f);text-align:center;padding:22px 0;border-radius:14px}
+#s3 .verdicts .ok{background:#dcf8f1;color:var(--pass)}
+#s3 .verdicts .bad{background:#ffe8ed;color:var(--bug)}
+#s3 .verdicts em{grid-column:1/-1;font:700 24px/1 var(--f);font-style:normal;text-align:center;color:var(--ink-2);margin-top:8px}
+#s3 .room{gap:14px}
+#s3 .msg{font:600 22px/1.2 var(--f);padding:12px 16px;border-radius:16px;max-width:92%}
+#s3 .msg.bot{background:#eef5f7;align-self:flex-start;box-shadow:0 0 0 1px var(--line) inset}
+#s3 .msg.me{background:#1f5bd8;color:#fff;align-self:flex-end}
+</style>

@@ -1,0 +1,31 @@
+<!-- 6 · Nosana and Alook: trust the bug, then fix it where the team already talks. -->
+<section class="slide" id="s6">
+  <h2 data-enter>Every bug gets a second opinion, then a <span class="mk">fix.</span></h2>
+  <div class="pair">
+    <div class="side">
+      <div class="logo3d pop" style="--s:330px;--t:.1;--d:-1.1s"><img src="../assets/3d/nosana.webp" alt="Nosana"><i></i><b>Nosana</b></div>
+      <div class="flow-col">
+        <div class="flow-row" data-enter style="--t:.3"><span class="chip">open model on GPUs</span><i class="conn"></i><span>re-checks the screenshot</span></div>
+        <div class="flow-row" data-enter style="--t:.4"><span class="chip hot">confirmed</span><i class="conn"></i><span>no false alarms</span></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="logo3d pop" style="--s:330px;--t:.2;--d:-3.4s"><img src="../assets/3d/alook.webp" alt="Alook"><i></i><b>Alook</b></div>
+      <div class="flow-col">
+        <div class="flow-row" data-enter style="--t:.5"><span class="chip">video + verdict</span><i class="conn"></i><span>land in the team room</span></div>
+        <div class="flow-row" data-enter style="--t:.6"><span class="chip">ask the agent</span><i class="conn"></i><span>it explains and pushes the fix</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><b>Say</b>A tester can be wrong, so every bug goes to a second, open model running on Nosana's GPU network. It sees the screenshot, the claim and the diff, and confirms or disputes it. Confirmed bugs post to the team's Alook room with the video. The coding agent in that room runs in the repo: ask it why, and it explains, pushes the fix, and starts a fresh check.<b>Detail</b>Nosana default model qwen/qwen3.8-27b; it runs on the host because Nosana isn't on Daytona's egress allowlist.</aside>
+</section>
+
+<style>
+#s6{--field:var(--f6)}
+#s6 h2{font-size:84px;max-width:1500px}
+#s6 .pair{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
+#s6 .side{display:flex;flex-direction:column;align-items:center;gap:34px}
+#s6 .flow-col{display:flex;flex-direction:column;gap:22px}
+#s6 .flow-row{font-size:30px}
+#s6 .flow-row>span:last-child{font-weight:500;color:rgba(255,255,255,.9)}
+</style>

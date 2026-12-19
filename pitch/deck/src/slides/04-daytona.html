@@ -1,0 +1,19 @@
+<!-- 4 · Daytona. The 3D mark floats left; right, what each sandbox does as one arrow row, and the one number. -->
+<section class="slide" id="s4">
+  <div class="logo3d pop" style="--s:560px;--t:.05"><img src="../assets/3d/daytona.webp" alt="Daytona"><i></i></div>
+  <div class="txt">
+    <h2 data-enter>Every tester gets its own computer.</h2>
+    <div class="rows">
+      <div class="flow-row" data-enter style="--t:.25"><span class="chip">clone the PR</span><i class="conn"></i><span class="chip">start the app</span><i class="conn"></i><span class="chip hot">click and record</span></div>
+      <div class="flow-row" data-enter style="--t:.45"><span class="chip">4 sandboxes in parallel</span><i class="conn"></i><span class="big">about a minute</span></div>
+    </div>
+  </div>
+  <aside class="notes"><b>Say</b>Daytona gives every tester its own sandbox, booted from a snapshot with a browser ready. Each one clones the pull request, runs the app on its own localhost, and records a real browser session. Nothing is shared, so four run side by side and the whole check takes about a minute.<b>Detail</b>Prebuilt Playwright snapshot; Gemini is called from inside the sandbox because googleapis is on Daytona's egress allowlist.</aside>
+</section>
+
+<style>
+#s4{--field:var(--f4);display:grid;grid-template-columns:640px 1fr;align-items:center;gap:40px}
+#s4 h2{font-size:92px;line-height:1.05}
+#s4 .rows{margin-top:64px;display:flex;flex-direction:column;gap:34px}
+#s4 .big{font:800 48px/1 var(--f);color:var(--mint);letter-spacing:-.03em}
+</style>
