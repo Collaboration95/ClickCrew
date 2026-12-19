@@ -13,6 +13,12 @@ Unit tests check the code you thought to test. Nobody checks what a customer act
 
 ![Clickcrew: four tester computers, one per Daytona sandbox](assets/hero.png)
 
+## The problem
+
+Most UI bugs aren't hidden in the code. They're on the screen, and nobody looked. Unit tests check what someone thought to test. Code review reads the diff, not the checkout page. Scripted end-to-end suites follow the same fixed paths and break whenever the UI changes. The only check that catches "the coupon takes $10 off instead of 10%" is a person clicking through the change like a customer. That's slow, so under deadline it gets skipped. With AI coding agents opening more pull requests than any team can click through, the gap keeps growing.
+
+Clickcrew closes it on every PR. It plans tests from what the PR *intends*, runs them in parallel on isolated computers, and answers with evidence: what it expected, what it saw, and a video at the moment it broke. A second model double-checks every bug, so you don't wade through false alarms.
+
 ## How it works
 
 1. **A pull request comes in.** The demo is a small kettle shop. [Its PR](https://github.com/Collaboration95/kettle-shop/pull/1) adds a `SAVE10` coupon that is meant to take 10% off. The code takes $10 off instead.
