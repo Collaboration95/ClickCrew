@@ -101,6 +101,16 @@ Open **http://localhost:4400**, go to **Sessions** and press **Run checks on thi
 | `LLM_PROVIDER` | `gemini` (default) or `qwen` (needs `DASHSCOPE_API_KEY`) |
 | `REPO_DIR` | The app repo to test (default `../kettle-shop`) |
 
+## Open source
+
+Clickcrew is open source under the [MIT License](LICENSE). Use it, fork it, and point it at your own pull requests.
+
+- **Bring your own app.** Set `REPO_DIR` to any web app repo whose `npm start` serves on `PORT` (3000 in the sandbox), and the testers will check its PRs.
+- **Swap the parts.** Each piece is a small, plain Node module: the sandbox driver (Daytona or Docker), the model provider (Gemini or Qwen) and the second opinion (Nosana). Add a driver or a provider without touching the rest.
+- **No lock-in.** Runs, videos and verdicts are plain files in `runs/`. The PR comment and the Alook post are optional extras.
+
+Issues and pull requests are welcome.
+
 <details>
 <summary><strong>Repository guide</strong></summary>
 
@@ -126,4 +136,4 @@ Runs are saved to `runs/<timestamp>/<charter>/` (git-ignored).
 
 ---
 
-Built in a day at Daytona HackSprint Singapore. The mascot is drawn in code and has a different quip every 10-second loop.
+Built in a day at Daytona HackSprint Singapore. MIT licensed. The mascot is drawn in code and has a different quip every 10-second loop.
