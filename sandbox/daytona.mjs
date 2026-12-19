@@ -7,7 +7,7 @@
 //   process.createSession(id); executeSessionCommand(id, {command, runAsync}) -> {cmdId}
 //   process.getSessionCommand(id, cmdId) -> {exitCode?} (undefined while running); getSessionCommandLogs -> {output, stdout, stderr}
 // Reads DAYTONA_API_KEY (and optional DAYTONA_TARGET) from the environment.
-// Egress on Tier 1/2 is allowlisted: *.googleapis.com is allowed (Gemini works from inside),
+// Egress on Tier 1/2 is allowlisted: dashscope*.aliyuncs.com is allowed (Qwen works from inside),
 // qwencloudapi.com and Nosana are NOT — see sandbox/run-charter.mjs.
 import { Daytona } from '@daytona/sdk';
 import { IMAGE_NAME } from './image.mjs';

@@ -1,31 +1,20 @@
-<!-- 5 · Gemini and Qwen: the two brains. Two floating marks, each with the one thing it does for Clickcrew. -->
+<!-- 5 · Qwen: the brain. One floating mark left; right, the two things it does for Clickcrew. -->
 <section class="slide" id="s5">
-  <h2 data-enter>Gemini or Qwen plans every test and picks every click.</h2>
-  <div class="pair">
-    <div class="side">
-      <div class="logo3d pop" style="--s:330px;--t:.1"><img src="../assets/3d/gemini.webp" alt="Gemini"><i></i><b>Gemini</b></div>
-      <div class="flow-col">
-        <div class="flow-row" data-enter style="--t:.3"><span class="chip">reads the diff</span><i class="conn"></i><span>writes 4 test plans</span></div>
-        <div class="flow-row" data-enter style="--t:.4"><span class="chip">sees the screen</span><i class="conn"></i><span>picks the next click</span></div>
-      </div>
-    </div>
-    <div class="side">
-      <div class="logo3d pop" style="--s:330px;--t:.2;--d:-2.3s"><img src="../assets/3d/qwen.webp" alt="Qwen"><i></i><b>Qwen Cloud</b></div>
-      <div class="flow-col">
-        <div class="flow-row" data-enter style="--t:.5"><span class="chip">one switch</span><i class="conn"></i><span>Qwen plans and drives</span></div>
-        <div class="flow-row" data-enter style="--t:.6"><span class="chip">out of credit</span><i class="conn"></i><span>falls back to Gemini</span></div>
-      </div>
+  <div class="logo3d pop" style="--s:520px;--t:.05;--d:-2.3s"><img src="../assets/3d/qwen.webp" alt="Qwen"><i></i><b>Qwen Cloud</b></div>
+  <div class="txt">
+    <h2 data-enter>Qwen plans every test and picks every click.</h2>
+    <div class="rows">
+      <div class="flow-row" data-enter style="--t:.25"><span class="chip">reads the diff</span><i class="conn"></i><span>writes 4 test plans</span></div>
+      <div class="flow-row" data-enter style="--t:.4"><span class="chip">sees the screen</span><i class="conn"></i><span>picks the next click</span></div>
     </div>
   </div>
-  <aside class="notes"><b>Say</b>Gemini does the thinking twice: it reads the pull request and writes the test plans, then inside each computer it looks at a screenshot and decides the next click. Testers only see the screen, never the code, like a real customer. Qwen Cloud is a drop-in for both jobs with one setting, and if Qwen fails we fall back to Gemini and the board shows which model answered.<b>Detail</b>PLAN_PROVIDER / AGENT_PROVIDER=qwen; qwen4-max plans, qwen3.7-plus drives.</aside>
+  <aside class="notes"><b>Say</b>Qwen Cloud does the thinking twice: it reads the pull request and writes the test plans, then inside each computer it looks at a screenshot and decides the next click. Testers only see the screen, never the code, like a real customer.<b>Detail</b>qwen4-max plans on the host; qwen3.7-plus drives the browser inside each sandbox, with qwen3.8-flash as a lighter retry.</aside>
 </section>
 
 <style>
-#s5{--field:var(--f5)}
-#s5 h2{font-size:80px;max-width:1500px}
-#s5 .pair{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
-#s5 .side{display:flex;flex-direction:column;align-items:center;gap:34px}
-#s5 .flow-col{display:flex;flex-direction:column;gap:22px}
-#s5 .flow-row{font-size:30px}
+#s5{--field:var(--f5);display:grid;grid-template-columns:640px 1fr;align-items:center;gap:40px}
+#s5 h2{font-size:92px;line-height:1.05}
+#s5 .rows{margin-top:64px;display:flex;flex-direction:column;gap:34px}
+#s5 .flow-row{font-size:34px}
 #s5 .flow-row>span:last-child{font-weight:500;color:rgba(255,255,255,.9)}
 </style>

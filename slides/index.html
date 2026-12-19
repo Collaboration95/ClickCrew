@@ -305,12 +305,10 @@ html.print .logo3d img,html.print .logo3d i{animation:none}
 #s4 .big{font:800 48px/1 var(--f);color:var(--mint);letter-spacing:-.03em}
 
 /* 05-brains.html */
-#s5{--field:var(--f5)}
-#s5 h2{font-size:80px;max-width:1500px}
-#s5 .pair{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
-#s5 .side{display:flex;flex-direction:column;align-items:center;gap:34px}
-#s5 .flow-col{display:flex;flex-direction:column;gap:22px}
-#s5 .flow-row{font-size:30px}
+#s5{--field:var(--f5);display:grid;grid-template-columns:640px 1fr;align-items:center;gap:40px}
+#s5 h2{font-size:92px;line-height:1.05}
+#s5 .rows{margin-top:64px;display:flex;flex-direction:column;gap:34px}
+#s5 .flow-row{font-size:34px}
 #s5 .flow-row>span:last-child{font-weight:500;color:rgba(255,255,255,.9)}
 
 /* 06-verify.html */
@@ -499,7 +497,7 @@ html.print .logo3d img,html.print .logo3d i{animation:none}
     <i class="conn draw" style="--t:.3"></i>
     <div class="stop" data-enter style="--t:.35">
       <div class="node card plans"><span>Coupon takes 10%</span><span>Coupon on phone</span><span>Checkout still works</span><span>Cart still works</span></div>
-      <p>Plan the tests<small>Gemini · Qwen</small></p>
+      <p>Plan the tests<small>Qwen</small></p>
     </div>
     <i class="conn draw" style="--t:.5"></i>
     <div class="stop wide" data-enter style="--t:.55">
@@ -521,7 +519,7 @@ html.print .logo3d img,html.print .logo3d i{animation:none}
 </section>
 
 <section class="slide" id="s4">
-  <div class="logo3d pop" style="--s:560px;--t:.05"><img src="data:image/webp;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4nGNgGAWjYBSMAggAAAQQAAFVN1rQAAAAAElFTkSuQmCC" alt="Daytona"><i></i></div>
+  <div class="logo3d pop" style="--s:560px;--t:.05"><img src="3d/daytona.webp" alt="Daytona"><i></i></div>
   <div class="txt">
     <h2 data-enter>Every tester gets its own computer.</h2>
     <div class="rows">
@@ -529,42 +527,33 @@ html.print .logo3d img,html.print .logo3d i{animation:none}
       <div class="flow-row" data-enter style="--t:.45"><span class="chip">4 sandboxes in parallel</span><i class="conn"></i><span class="big">about a minute</span></div>
     </div>
   </div>
-  <aside class="notes"><b>Say</b>Daytona gives every tester its own sandbox, booted from a snapshot with a browser ready. Each one clones the pull request, runs the app on its own localhost, and records a real browser session. Nothing is shared, so four run side by side and the whole check takes about a minute.<b>Detail</b>Prebuilt Playwright snapshot; Gemini is called from inside the sandbox because googleapis is on Daytona's egress allowlist.</aside>
+  <aside class="notes"><b>Say</b>Daytona gives every tester its own sandbox, booted from a snapshot with a browser ready. Each one clones the pull request, runs the app on its own localhost, and records a real browser session. Nothing is shared, so four run side by side and the whole check takes about a minute.<b>Detail</b>Prebuilt Playwright snapshot; Qwen is called from inside the sandbox because dashscope-intl.aliyuncs.com is on Daytona's egress allowlist.</aside>
 </section>
 
 <section class="slide" id="s5">
-  <h2 data-enter>Gemini or Qwen plans every test and picks every click.</h2>
-  <div class="pair">
-    <div class="side">
-      <div class="logo3d pop" style="--s:330px;--t:.1"><img src="data:image/webp;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4nGNgGAWjYBSMAggAAAQQAAFVN1rQAAAAAElFTkSuQmCC" alt="Gemini"><i></i><b>Gemini</b></div>
-      <div class="flow-col">
-        <div class="flow-row" data-enter style="--t:.3"><span class="chip">reads the diff</span><i class="conn"></i><span>writes 4 test plans</span></div>
-        <div class="flow-row" data-enter style="--t:.4"><span class="chip">sees the screen</span><i class="conn"></i><span>picks the next click</span></div>
-      </div>
-    </div>
-    <div class="side">
-      <div class="logo3d pop" style="--s:330px;--t:.2;--d:-2.3s"><img src="data:image/webp;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4nGNgGAWjYBSMAggAAAQQAAFVN1rQAAAAAElFTkSuQmCC" alt="Qwen"><i></i><b>Qwen Cloud</b></div>
-      <div class="flow-col">
-        <div class="flow-row" data-enter style="--t:.5"><span class="chip">one switch</span><i class="conn"></i><span>Qwen plans and drives</span></div>
-        <div class="flow-row" data-enter style="--t:.6"><span class="chip">out of credit</span><i class="conn"></i><span>falls back to Gemini</span></div>
-      </div>
+  <div class="logo3d pop" style="--s:520px;--t:.05;--d:-2.3s"><img src="3d/qwen.webp" alt="Qwen"><i></i><b>Qwen Cloud</b></div>
+  <div class="txt">
+    <h2 data-enter>Qwen plans every test and picks every click.</h2>
+    <div class="rows">
+      <div class="flow-row" data-enter style="--t:.25"><span class="chip">reads the diff</span><i class="conn"></i><span>writes 4 test plans</span></div>
+      <div class="flow-row" data-enter style="--t:.4"><span class="chip">sees the screen</span><i class="conn"></i><span>picks the next click</span></div>
     </div>
   </div>
-  <aside class="notes"><b>Say</b>Gemini does the thinking twice: it reads the pull request and writes the test plans, then inside each computer it looks at a screenshot and decides the next click. Testers only see the screen, never the code, like a real customer. Qwen Cloud is a drop-in for both jobs with one setting, and if Qwen fails we fall back to Gemini and the board shows which model answered.<b>Detail</b>PLAN_PROVIDER / AGENT_PROVIDER=qwen; qwen4-max plans, qwen3.7-plus drives.</aside>
+  <aside class="notes"><b>Say</b>Qwen Cloud does the thinking twice: it reads the pull request and writes the test plans, then inside each computer it looks at a screenshot and decides the next click. Testers only see the screen, never the code, like a real customer.<b>Detail</b>qwen4-max plans on the host; qwen3.7-plus drives the browser inside each sandbox, with qwen3.8-flash as a lighter retry.</aside>
 </section>
 
 <section class="slide" id="s6">
   <h2 data-enter>Every bug gets a second opinion, then a <span class="mk">fix.</span></h2>
   <div class="pair">
     <div class="side">
-      <div class="logo3d pop" style="--s:330px;--t:.1;--d:-1.1s"><img src="data:image/webp;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4nGNgGAWjYBSMAggAAAQQAAFVN1rQAAAAAElFTkSuQmCC" alt="Nosana"><i></i><b>Nosana</b></div>
+      <div class="logo3d pop" style="--s:330px;--t:.1;--d:-1.1s"><img src="3d/nosana.webp" alt="Nosana"><i></i><b>Nosana</b></div>
       <div class="flow-col">
         <div class="flow-row" data-enter style="--t:.3"><span class="chip">open model on GPUs</span><i class="conn"></i><span>re-checks the screenshot</span></div>
         <div class="flow-row" data-enter style="--t:.4"><span class="chip hot">confirmed</span><i class="conn"></i><span>no false alarms</span></div>
       </div>
     </div>
     <div class="side">
-      <div class="logo3d pop" style="--s:330px;--t:.2;--d:-3.4s"><img src="data:image/webp;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4nGNgGAWjYBSMAggAAAQQAAFVN1rQAAAAAElFTkSuQmCC" alt="Alook"><i></i><b>Alook</b></div>
+      <div class="logo3d pop" style="--s:330px;--t:.2;--d:-3.4s"><img src="3d/alook.webp" alt="Alook"><i></i><b>Alook</b></div>
       <div class="flow-col">
         <div class="flow-row" data-enter style="--t:.5"><span class="chip">video + verdict</span><i class="conn"></i><span>land in the team room</span></div>
         <div class="flow-row" data-enter style="--t:.6"><span class="chip">ask the agent</span><i class="conn"></i><span>it explains and pushes the fix</span></div>

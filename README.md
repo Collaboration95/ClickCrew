@@ -6,7 +6,7 @@
 
 **Daytona HackSprint Singapore · One pull request · Four computers · Four videos**
 
-> Clickcrew gives every pull request a crew of AI testers, each on its own Daytona computer, that click through your change like a real customer. They send back a video of every bug, have it double-checked by an open model on Nosana, and post it to your team's Alook room to debug and fix, powered by Gemini and Qwen Cloud.
+> Clickcrew gives every pull request a crew of AI testers, each on its own Daytona computer, that click through your change like a real customer. They send back a video of every bug, have it double-checked by an open model on Nosana, and post it to your team's Alook room to debug and fix, powered by Qwen Cloud.
 
 Unit tests check the code you thought to test. Nobody checks what a customer actually sees until someone clicks through the change. **Clickcrew gives every pull request a crew of AI testers, each on its own Daytona computer.** They read the diff, open the app, click, type and scroll like a person, and send you back a video of every session. When one finds a bug, the video starts at the moment it went wrong.
 
@@ -24,7 +24,7 @@ Clickcrew closes it on every PR. It plans tests from what the PR *intends*, runs
 ## How it works
 
 1. **A pull request comes in.** The demo is a small kettle shop. [Its PR](https://github.com/Collaboration95/kettle-shop/pull/1) adds a `SAVE10` coupon that is meant to take 10% off. The code takes $10 off instead.
-2. **A planner writes the test charters.** [`plan.mjs`](plan.mjs) gives Gemini the diff and the app's source at the PR head. It returns four charters: about half test the change (one on a phone), the rest check the core flow still works. Expected values come from what the PR *intends*, never from what the code happens to compute.
+2. **A planner writes the test charters.** [`plan.mjs`](plan.mjs) gives Qwen the diff and the app's source at the PR head. It returns four charters: about half test the change (one on a phone), the rest check the core flow still works. Expected values come from what the PR *intends*, never from what the code happens to compute.
 3. **Each tester gets its own computer.** One Daytona sandbox per charter, booted from a snapshot of the official Playwright image. It clones the PR head, starts the app on its own `localhost:3000` and runs the tester next to it. Nothing is shared, so all four run in parallel.
 4. **Testers use the app like a person.** [`agent.mjs`](agent.mjs) takes a screenshot, asks a vision model what to do next, acts with Playwright and repeats. Every session is recorded.
 5. **You get videos and verdicts.** The board shows each tester's verdict with what it expected and what it saw. Every reported bug gets a second opinion from an open model on Nosana, and the verdicts can be posted to the PR and to your team's Alook room.
@@ -41,13 +41,13 @@ Clickcrew closes it on every PR. It plans tests from what the PR *intends*, runs
 
 ```mermaid
 flowchart LR
-  PR["Pull request<br/>(base...head)"] --> P["Planner<br/>plan.mjs · Gemini"]
+  PR["Pull request<br/>(base...head)"] --> P["Planner<br/>plan.mjs · Qwen"]
   P -->|4 charters| S["Server<br/>server.mjs :4400"]
   S --> D1["Daytona sandbox 1<br/>clone PR · app on :3000<br/>agent.mjs + Playwright"]
   S --> D2["Sandbox 2"]
   S --> D3["Sandbox 3"]
   S --> D4["Sandbox 4"]
-  D1 & D2 & D3 & D4 -->|"screenshots ⇄ vision model"| M(("Gemini"))
+  D1 & D2 & D3 & D4 -->|"screenshots ⇄ vision model"| M(("Qwen"))
   D1 & D2 & D3 & D4 -->|"frames · events · video · verdict"| S
   S -->|each bug| N["Second opinion<br/>open model on Nosana"]
   S --> B["Board · PR comment · Alook room"]
@@ -57,29 +57,28 @@ flowchart LR
 
 **Testers only see the screen.** The planner reads the code to decide what to test, but each tester works from screenshots alone, with no DOM access, and judges bugs only from what is visible, the way a customer would.
 
-**Model calls respect the sandbox network.** Daytona's Tier 1 and 2 egress allowlist includes `*.googleapis.com`, so Gemini is called from inside each sandbox. Nosana is not on that list, so the second opinion runs on the host.
+**Model calls respect the sandbox network.** Daytona's Tier 1 and 2 egress allowlist includes `dashscope-intl.aliyuncs.com`, so Qwen is called from inside each sandbox. Nosana is not on that list, so the second opinion runs on the host.
 
 ## Built with
 
 | Sponsor | How Clickcrew uses it |
 | --- | --- |
 | **Daytona** | One sandbox per tester, booted from a prebuilt Playwright snapshot (`npm run setup:daytona`). Each clones the PR, runs the app on its own localhost and records a browser session. |
-| **Gemini** | The planner that turns a diff into charters, and the vision agent that decides each click from a screenshot. |
 | **Nosana** | A second opinion on every reported bug from an open model ([`nosana.mjs`](nosana.mjs), `qwen/qwen3.8-27b` by default) served on Nosana's GPU network. It sees the screenshot, the tester's claim and the diff, and confirms or disputes the bug. |
-| **Qwen Cloud** | A drop-in model provider for both AI roles: `PLAN_PROVIDER=qwen` has `qwen4-max` plan the tests on the host, and `AGENT_PROVIDER=qwen` has `qwen3.7-plus` drive the browser from inside each sandbox (through `dashscope-intl.aliyuncs.com`, which Daytona's egress allowlist allows). If the Qwen key is missing or out of credit, the call falls back to Gemini and the board shows which model actually answered. `npm run check:qwen` verifies the key with one text call and one screenshot call. |
+| **Qwen Cloud** | The model behind both AI roles: `qwen4-max` is the planner that turns a diff into charters on the host, and `qwen3.7-plus` is the vision agent that decides each click from a screenshot inside each sandbox (through `dashscope-intl.aliyuncs.com`, which Daytona's egress allowlist allows). If a model is busy, the call retries on `qwen3.8-flash` and the board shows which model actually answered. `npm run check:qwen` verifies the key with one text call and one screenshot call. |
 | **Alook** | Bug, debugging and fix in one place. Each finished run posts its verdicts, expected vs saw, video links and board link to the team's Alook room through a bot webhook (`ALOOK_WEBHOOK_URL`). The coding agent in that room runs in the app's repo, so the team can ask it right there why the bug happens, where in the diff it comes from and how to fix it, then ask follow-ups or have it push the fix. It can also start a fresh check from chat with `npm run check -- --head <branch>` to confirm the fix. |
 
 ![Clickcrew posting finished runs to an Alook room, and the room's agent explaining the free-shipping bug and how to fix it](assets/screens/alook.png)
 
 ## Run locally
 
-Requires **Node.js 22+**, git, a `GEMINI_API_KEY`, and Docker or a Daytona key.
+Requires **Node.js 22+**, git, a `QWEN_API_KEY`, and Docker or a Daytona key.
 
 ```sh
 gh repo clone Collaboration95/clickcrew
 gh repo clone Collaboration95/kettle-shop     # the demo app, next to clickcrew
 cd clickcrew && npm i
-export GEMINI_API_KEY=...
+export QWEN_API_KEY=...
 ```
 
 **With Docker** (one container per tester, same image as the Daytona snapshot):
@@ -112,7 +111,7 @@ Open **http://localhost:4400**, go to **Sessions** and press **Run checks on thi
 | `PR_COMMENT=1` | Posts the verdicts as a comment on the PR (uses `gh`) |
 | `ALOOK_WEBHOOK_URL` | Posts each run to an Alook room: a start line with the live board, then the verdict with per-bug screenshots, videos and report links |
 | `PUBLIC_URL` | Public address of the server, so links and screenshots in Alook and PR comments open for everyone |
-| `LLM_PROVIDER` · `PLAN_PROVIDER` · `AGENT_PROVIDER` | `gemini` (default) or `qwen` (needs `QWEN_API_KEY`), for all roles or one. See [`.env.example`](.env.example) |
+| `QWEN_PLAN_MODEL` · `QWEN_AGENT_MODEL` | Override the Qwen model for the planner or the browser agent. See [`.env.example`](.env.example) |
 | `REPO_DIR` | The app repo to test (default `../kettle-shop`) |
 
 ## Open source
@@ -120,7 +119,7 @@ Open **http://localhost:4400**, go to **Sessions** and press **Run checks on thi
 Clickcrew is open source under the [MIT License](LICENSE). Use it, fork it, and point it at your own pull requests.
 
 - **Bring your own app.** Set `REPO_DIR` to any web app repo whose `npm start` serves on `PORT` (3000 in the sandbox), and the testers will check its PRs.
-- **Swap the parts.** Each piece is a small, plain Node module: the sandbox driver (Daytona or Docker), the model provider (Gemini or Qwen) and the second opinion (Nosana). Add a driver or a provider without touching the rest.
+- **Swap the parts.** Each piece is a small, plain Node module: the sandbox driver (Daytona or Docker), the model provider (Qwen) and the second opinion (Nosana). Add a driver or a provider without touching the rest.
 - **No lock-in.** Runs, videos and verdicts are plain files in `runs/`. The PR comment and the Alook post are optional extras.
 
 Issues and pull requests are welcome.

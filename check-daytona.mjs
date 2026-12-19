@@ -56,8 +56,8 @@ if (ok) {
     }
     throw new Error('session command did not finish in 10 s');
   });
-  await step('gemini egress', async () => {
-    const r = await sb.exec('curl -s -o /dev/null -w "%{http_code}" https://generativelanguage.googleapis.com/', 30);
+  await step('qwen egress', async () => {
+    const r = await sb.exec('curl -s -o /dev/null -w "%{http_code}" https://dashscope-intl.aliyuncs.com/', 30);
     if (!/^\d{3}$/.test(r.output.trim()) || r.output.trim() === '000') throw new Error('no response: ' + r.output);
     return `HTTP ${r.output.trim()} (reachable)`;
   });

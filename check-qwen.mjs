@@ -1,5 +1,5 @@
 // Smoke test for Qwen Cloud. Usage: npm run check:qwen  (needs QWEN_API_KEY or DASHSCOPE_API_KEY)
-// Calls the planner model with text and the agent model with a screenshot, straight to Qwen (no Gemini fallback).
+// Calls the planner model with text and the agent model with a screenshot, straight to Qwen.
 import { chromium } from 'playwright';
 import { QWEN_BASE } from './llm.mjs';
 
@@ -34,5 +34,5 @@ await step(`agent vision (${agentModel})`, async () => {
   const a = await chat(agentModel, [{ type: 'text', text: 'Reply JSON {"label": the button text, "x": int, "y": int} for the button centre in CSS px.' }, { type: 'image_url', image_url: { url: `data:image/png;base64,${shot}` } }]);
   return JSON.stringify(a);
 });
-console.log(failed ? `\n${failed} step(s) failed` : '\nQwen Cloud is ready: LLM_PROVIDER=qwen (or PLAN_PROVIDER=qwen) will use it');
+console.log(failed ? `\n${failed} step(s) failed` : '\nQwen Cloud is ready');
 process.exit(failed ? 1 : 0);
