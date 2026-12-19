@@ -5,7 +5,9 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { newRun, executeRun, loadRun, RUNS } from './run.mjs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { newRun, executeRun, loadRun, RUNS, REPO } from './run.mjs';
 import { provider } from './llm.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
@@ -15,7 +17,23 @@ const runs = new Map();
 
 const readJsonl = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 
-async function startRun({ base, head }) {
+const sh = promisify(execFile);
+const BRANCH = /^[\w./-]{1,100}$/;
+// Open PRs of the app repo (via gh); falls back to local branches if gh can't see a remote.
+async function listPrs() {
+  try {
+    const { stdout } = await sh('gh', ['pr', 'list', '--state', 'open', '--limit', '30', '--json', 'number,title,headRefName,baseRefName,url'], { cwd: REPO });
+    return JSON.parse(stdout).map((p) => ({ number: p.number, title: p.title, head: p.headRefName, base: p.baseRefName, url: p.url }));
+  } catch {
+    const { stdout } = await sh('git', ['-C', REPO, 'for-each-ref', '--format=%(refname:short)', 'refs/heads']);
+    return stdout.split('\n').filter((b) => b && b !== 'main').map((b) => ({ title: b, head: b, base: 'main' }));
+  }
+}
+
+async function startRun({ base = 'main', head = 'feat/save10-discount' } = {}) {
+  if (!BRANCH.test(base) || !BRANCH.test(head)) throw new Error('bad branch name');
+  // make sure the PR branch exists locally (it is bundled into each sandbox)
+  await sh('git', ['-C', REPO, 'fetch', '-q', 'origin', `${head}:${head}`]).catch(() => {});
   const run = newRun({ base, head, runner: RUNNER, provider });
   runs.set(run.id, run);
   executeRun(run); // runs in the background; the board polls run state
@@ -74,6 +92,7 @@ http.createServer(async (req, res) => {
       const run = await startRun(body ? JSON.parse(body) : {});
       return json(200, { id: run.id });
     }
+    if (url.pathname === '/api/prs') return json(200, await listPrs());
     if (url.pathname === '/api/run' && req.method === 'GET') {
       const id = url.searchParams.get('id');
       const run = runs.get(id) || loadRun(id);

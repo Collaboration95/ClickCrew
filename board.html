@@ -257,7 +257,7 @@ const short = (s, n = 70) => { s = String(s ?? ''); return s.length > n ? s.slic
 $('#go').onclick = async () => {
   $('#go').disabled = true;
   closeFocus();
-  const r = await fetch('/api/run', { method: 'POST', body: '{}' }).then((r) => r.json()).catch(() => null);
+  const r = await fetch('/api/run', { method: 'POST', body: JSON.stringify(lastState ? { base: lastState.base, head: lastState.head } : {}) }).then((r) => r.json()).catch(() => null);
   if (!r?.id) { $('#go').disabled = false; return; }
   runId = r.id; history.pushState(null, '', boardUrl(runId));
   resetBoard(); poll();
