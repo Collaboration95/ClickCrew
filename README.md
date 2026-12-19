@@ -6,6 +6,8 @@
 
 **Daytona HackSprint Singapore · One pull request · Four computers · Four videos**
 
+> Clickcrew gives every pull request a crew of AI testers, each on its own Daytona computer, that click through your change like a real customer. They send back a video of every bug, have it double-checked by an open model on Nosana, and post it to your team's Alook room to debug and fix, powered by Gemini and Qwen Cloud.
+
 Unit tests check the code you thought to test. Nobody checks what a customer actually sees until someone clicks through the change. **Clickcrew gives every pull request a crew of AI testers, each on its own Daytona computer.** They read the diff, open the app, click, type and scroll like a person, and send you back a video of every session. When one finds a bug, the video starts at the moment it went wrong.
 
 [**Demo PR with Clickcrew's verdicts ↗**](https://github.com/Collaboration95/kettle-shop/pull/1) · [**Demo app: kettle-shop ↗**](https://github.com/Collaboration95/kettle-shop) · [**Run locally ↓**](#run-locally)
