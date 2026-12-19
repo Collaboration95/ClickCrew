@@ -101,14 +101,22 @@ $('#go').onclick = async () => {
 // PR picker: open PRs of the app repo; the choice is remembered per browser
 const pickLine = () => { try { const v = JSON.parse($('#prsel').value); $('#prline').textContent = `${v.base} ← ${v.head}`; } catch {} };
 $('#prsel').onchange = () => { pickLine(); try { localStorage.setItem('cc-pr', $('#prsel').value); } catch {} };
-fetch('/api/prs').then((r) => r.json()).then((prs) => {
-  if (!Array.isArray(prs) || !prs.length) return;
+// The four kettle-shop demo PRs, used whenever the live PR list can't load (no gh, older server, offline).
+const DEMO_PRS = [
+  { number: 1, title: 'Add SAVE10 discount code at checkout', base: 'main', head: 'feat/save10-discount' },
+  { number: 2, title: 'Show item count in the header cart badge', base: 'main', head: 'feat/cart-badge-items' },
+  { number: 3, title: 'Add a remove button to cart lines', base: 'main', head: 'feat/remove-from-cart' },
+  { number: 4, title: 'Free shipping on orders of $50 or more', base: 'main', head: 'feat/free-shipping' },
+];
+const timeout = (ms) => new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms));
+Promise.race([fetch('/api/prs').then((r) => (r.ok ? r.json() : null)), timeout(4000)]).catch(() => null).then((prs) => {
+  if (!Array.isArray(prs) || !prs.length) prs = DEMO_PRS;
   prs.sort((a, b) => (a.number || 0) - (b.number || 0));
   $('#prsel').innerHTML = prs.map((p) => `<option value='${esc(JSON.stringify({ base: p.base, head: p.head }))}'>${p.number ? '#' + p.number + ' · ' : ''}${esc(p.title)}</option>`).join('');
   let saved = null; try { saved = localStorage.getItem('cc-pr'); } catch {}
   if (saved && [...$('#prsel').options].some((o) => o.value === saved)) $('#prsel').value = saved;
   pickLine();
-}).catch(() => {});
+});
 
 let timer;
 async function load() {
