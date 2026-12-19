@@ -65,7 +65,7 @@ flowchart LR
 | **Gemini** | The planner that turns a diff into charters, and the vision agent that decides each click from a screenshot. |
 | **Nosana** | A second opinion on every reported bug from an open model ([`nosana.mjs`](nosana.mjs), `qwen/qwen3.8-27b` by default) served on Nosana's GPU network. It sees the screenshot, the tester's claim and the diff, and confirms or disputes the bug. |
 | **Qwen Cloud** | A drop-in model provider for both AI roles: `PLAN_PROVIDER=qwen` has `qwen4-max` plan the tests on the host, and `AGENT_PROVIDER=qwen` has `qwen3.7-plus` drive the browser from inside each sandbox (through `dashscope-intl.aliyuncs.com`, which Daytona's egress allowlist allows). If the Qwen key is missing or out of credit, the call falls back to Gemini and the board shows which model actually answered. `npm run check:qwen` verifies the key with one text call and one screenshot call. |
-| **Alook** | Results posted to your team's Alook room, and checks triggered from chat. Set `ALOOK_WEBHOOK_URL` and each finished run posts its verdicts, bugs and video links. A coding agent in the room can run `npm run check -- --head feat/x`. |
+| **Alook** | Bug, debugging and fix in one place. Each finished run posts its verdicts, expected vs saw, video links and board link to the team's Alook room through a bot webhook (`ALOOK_WEBHOOK_URL`). The coding agent in that room runs in the app's repo, so the team can ask it right there why the bug happens, where in the diff it comes from and how to fix it, then ask follow-ups or have it push the fix. It can also start a fresh check from chat with `npm run check -- --head <branch>` to confirm the fix. |
 
 ## Run locally
 
